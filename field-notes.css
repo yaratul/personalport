@@ -267,6 +267,36 @@ button { font: inherit; }
 .content-card h2,
 .content-card h3 { font-size: clamp(24px, 3vw, 34px); }
 
+.skill-icon-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-icon-list li {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(55, 54, 47, 0.3);
+  padding: 5px 9px;
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.skill-icon-list img {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
