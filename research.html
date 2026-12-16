@@ -1,711 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Decentralized Edge Routing — Working Draft | Yaser Ahmmed Ratul</title>
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="A working draft by Yaser Ahmmed Ratul exploring first-party event routing through a CMS. The architecture and evaluation are still in progress; no measured results are published.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R.A.T.U.L.: Permission-Gated Drone Swarm Architecture | Yaser Ahmmed Ratul</title>
+  <meta name="description" content="Living draft describing R.A.T.U.L., a permission-gated architecture for LLM-coordinated drone swarms under interplanetary delay. The prototype and figures are simulation-only; no experimental results are claimed.">
   <meta name="author" content="Yaser Ahmmed Ratul">
-  <meta name="google-site-verification" content="tFfBGvpHfmE4VrG6FOcu9YfHw10dLRAMme4nJs7y-UA" />
-  <meta name="msvalidate.01" content="A6E21CCF64017A3745EBC644FAE9E6BA" />
-  
-  <!-- Sitemap & AI Knowledge Base Meta Links -->
-  <link rel="sitemap" type="application/xml" href="https://yaratul.com/sitemap.xml">
-  <link rel="alternate" type="text/plain" href="https://yaratul.com/llms.txt" title="AI Profile Knowledge Graph">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-11%20at%201.56.07%20PM.jpeg" />
-  
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6D3JZYC4LP"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    
-    // Default consent state (denied) for GDPR compliance
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied'
-    });
-
-    gtag('js', new Date());
-    gtag('config', 'G-6D3JZYC4LP');
-  </script>
-  
   <link rel="canonical" href="https://yaratul.com/research">
-  
-  <!-- Open Graph / Facebook -->
+  <link rel="sitemap" type="application/xml" href="https://yaratul.com/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="https://yaratul.com/llms.txt" title="AI profile and site summary">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yaratul.com/research">
-  <meta property="og:title" content="Decentralized Edge Routing — Working Draft | Yaser Ahmmed Ratul">
-  <meta property="og:description" content="A working draft exploring first-party event routing through a CMS. The research and evaluation are in progress.">
-  <meta property="og:image" content="https://yaratul.com/media/yar.jpeg">
+  <meta property="og:title" content="R.A.T.U.L.: A Permission-Gated Hive Architecture">
+  <meta property="og:description" content="A living draft on bounded, permission-gated coordination for simulated exploration drone swarms under interplanetary communication delay.">
+  <meta property="og:image" content="https://yaratul.com/media/research/ratul-architecture.png">
   <meta property="article:author" content="Yaser Ahmmed Ratul">
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://yaratul.com/research">
-  <meta name="twitter:title" content="Decentralized Edge Routing — Working Draft | Yaser Ahmmed Ratul">
-  <meta name="twitter:description" content="A working draft exploring first-party event routing through a CMS. The research and evaluation are in progress.">
-  <meta name="twitter:image" content="https://yaratul.com/media/yar.jpeg">
-  <meta name="twitter:site" content="@yaratul2004">
-  <meta name="twitter:creator" content="@yaratul2004">
-
-  <!-- Schema.org draft article -->
+  <meta name="twitter:title" content="R.A.T.U.L.: A Permission-Gated Hive Architecture">
+  <meta name="twitter:description" content="Living draft v0.2. Simulation-only prototype; no experimental results are claimed.">
+  <meta name="twitter:image" content="https://yaratul.com/media/research/ratul-architecture.png">
+  <link rel="stylesheet" href="/field-notes.css">
+  <link rel="stylesheet" href="/research.css">
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "@id": "https://yaratul.com/research/#article",
-      "headline": "Decentralized Edge Routing: Transforming Content Management Systems into First-Party Privacy-Preserving Conversion Gateways",
-      "description": "A working draft exploring a proposed architecture for first-party event routing through a self-hosted CMS. The architecture and evaluation are still in progress; no measured results are published.",
-      "creativeWorkStatus": "Draft",
-      "image": "https://yaratul.com/media/yar.jpeg",
-      "author": {
-        "@type": "Person",
-        "@id": "https://yaratul.com/#person",
-        "name": "Yaser Ahmmed Ratul",
-        "url": "https://yaratul.com",
-        "sameAs": [
-          "https://www.linkedin.com/in/yaratul2004/",
-          "https://x.com/yaratul2004",
-          "https://github.com/yaratul2005"
-        ]
-      },
-      "publisher": {
-        "@type": "Person",
-        "@id": "https://yaratul.com/#person"
-      },
-      "mainEntityOfPage": "https://yaratul.com/research",
-      "abstract": "This working draft explores a proposed event-routing architecture for content-management systems. It outlines design questions around event handling and first-party routing; implementation details and evaluation remain in progress, and no empirical results are reported."
-    }
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://yaratul.com/research#article",
+    "url": "https://yaratul.com/research",
+    "headline": "R.A.T.U.L.: A Permission-Gated Hive Architecture for LLM-Coordinated Drone Swarms Under Interplanetary Communication Delay",
+    "description": "Living draft describing the R.A.T.U.L. architecture and a simulated prototype for permission-gated coordination of exploration drone swarms under delayed communication. All hardware is simulated, the LLM planner is not integrated, and experimental results are future work.",
+    "abstract": "Large language models are increasingly proposed as planners for autonomous systems, but connecting one to physical hardware raises problems of authority, auditability, and latency. This draft describes R.A.T.U.L., a permission-gated architecture for peaceful space exploration and hazard monitoring. A deterministic C gatekeeper checks planner proposals, applies permission and budget rules, requires human approval for high-risk actions, and records decisions in a hash-chained audit log. A simulated prototype and evaluation plan are presented; experimental results are future work.",
+    "creativeWorkStatus": "Draft",
+    "dateModified": "2026-12-16",
+    "image": "https://yaratul.com/media/research/ratul-architecture.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://yaratul.com/#person",
+      "name": "Yaser Ahmmed Ratul",
+      "alternateName": "Ratul",
+      "url": "https://yaratul.com/",
+      "sameAs": [
+        "https://github.com/yaratul",
+        "https://github.com/yaratul2005",
+        "https://www.linkedin.com/in/yaratul2004/"
+      ]
+    },
+    "publisher": { "@id": "https://yaratul.com/#person" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://yaratul.com/research"
+    },
+    "isPartOf": { "@id": "https://yaratul.com/#website" },
+    "keywords": [
+      "R.A.T.U.L.",
+      "permission-gated autonomy",
+      "LLM planning",
+      "delay-tolerant communication",
+      "drone swarm simulation",
+      "space exploration"
+    ],
+    "inLanguage": "en"
+  }
   </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="/style.css">
-
-  <!-- TrustBox script -->
-  <script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-  <!-- End TrustBox script -->
+  <script type="module" src="/field-notes.js"></script>
 </head>
 <body>
-
-  <!-- Custom Glowing Cursor -->
-  <div class="custom-cursor-dot" id="cursor-dot"></div>
-  <div class="custom-cursor-ring" id="cursor-ring"></div>
-
-  <!-- Background Decorative Orbs -->
-  <div class="bg-orbs-container" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <!-- Scroll Progress -->
-  <div class="scroll-progress-container">
-    <div class="scroll-progress-bar" id="progress-bar"></div>
-  </div>
-
-  <!-- Floating Social Sidebar (Desktop only) -->
-  <div class="floating-socials" id="floating-socials">
-    <a href="https://www.linkedin.com/in/yaratul2004/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon-link linkedin cursor-hover-scale">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-        <rect x="2" y="9" width="4" height="12"></rect>
-        <circle cx="4" cy="4" r="2"></circle>
-      </svg>
-    </a>
-    <a href="https://www.facebook.com/yaratul2004/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-icon-link facebook cursor-hover-scale">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-      </svg>
-    </a>
-    <a href="https://www.instagram.com/i.m.ratul/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon-link instagram cursor-hover-scale">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-      </svg>
-    </a>
-    <a href="https://x.com/yaratul2004" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="social-icon-link twitter cursor-hover-scale">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 4l11.733 16h4.267l-11.733 -16z M4 20l6.768 -6.768 M20 4l-6.768 6.768"></path>
-      </svg>
-    </a>
-    <span class="socials-vertical-line"></span>
-  </div>
-
-  <!-- Header / Navigation -->
-  <header class="header">
-    <div class="header-container">
-      <a href="/" class="logo" aria-label="Yaser Ahmmed Ratul Homepage">
-        <span>YAR</span><span class="logo-brand">.DEV</span>
-        <span class="logo-tag">RESEARCH</span>
-      </a>
-      <nav class="nav">
-        <ul class="nav-list">
-          <div class="nav-active-pill" id="nav-active-pill"></div>
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/field-notes" class="nav-link active">Research</a></li>
-          <li><a href="/gallery" class="nav-link">Gallery</a></li>
-          <li><a href="/#services" class="nav-link">Services</a></li>
-          <li><a href="/#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-      <!-- Desktop Contact CTA -->
-      <a href="/#contact" class="btn-header-cta">
-        <span>Initiate Project</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
-      </a>
-      <!-- Mobile Nav Toggle -->
-      <button class="mobile-toggle" aria-label="Toggle Navigation">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-      </button>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header page-width">
+    <a class="wordmark" href="/" aria-label="Yaser Ahmmed Ratul home">Yaser Ahmmed Ratul</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a><a href="/experience">Experience</a><a href="/field-notes" aria-current="page">Research</a><a href="/projects">Projects</a><a href="/gallery">Gallery</a>
+    </nav>
   </header>
-
-  <!-- Smooth Scroll Wrapper -->
-  <div class="smooth-scroll-wrapper" id="smooth-wrapper">
-    <main id="smooth-content">
-
-      <!-- Research Paper Container -->
-      <div class="research-container research-container-prep">
-        
-        <a href="/" class="back-home-link cursor-hover-scale">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          Back to Portfolio
-        </a>
-
-        <!-- Hero header of paper -->
-        <div class="research-hero">
-          <div class="research-badge-wrapper">
-            <span class="research-badge"><span class="badge-dot"></span> Working draft · In progress</span>
-          </div>
-          <h1 class="research-title scramble-text" data-scramble="Decentralized Edge Routing">
-            Decentralized Edge Routing: Transforming Content Management Systems into First-Party Privacy-Preserving Conversion Gateways
-          </h1>
-          <div class="research-meta">
-            <span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              Yaser Ahmmed Ratul
-            </span>
-            <span class="separator">•</span>
-            <span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              Research in progress
-            </span>
-            <span class="separator">•</span>
-            <span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              Draft
-            </span>
-          </div>
+  <main id="main" class="page-width research-page">
+    <article>
+      <header class="research-hero">
+        <p class="research-eyebrow">Research / Living draft v0.2</p>
+        <h1>R.A.T.U.L.: A Permission-Gated Hive Architecture for LLM-Coordinated Drone Swarms Under Interplanetary Communication Delay</h1>
+        <div class="research-byline">
+          <span>By Ratul (Yaser Ahmmed Ratul)</span>
+          <span>Updated December 16, 2026</span>
         </div>
+      </header>
 
-        <div role="note" style="border-left: 4px solid #facc15; padding: 1rem 1.25rem; margin-bottom: 1.5rem; background: rgba(250,204,21,0.12); color: var(--text-primary);">
-          <strong>Working draft.</strong> The architecture and evaluation are still being revised. No measured performance results are published on this page.
-        </div>
+      <aside class="research-notice" aria-label="Draft status">
+        <strong>Living draft — not peer reviewed.</strong>
+        <p>No experimental results are claimed. The prototype and figures described here are simulation-only: no real drones, sensors, or radio links are used, and an LLM planner has not yet been integrated. Planned safeguards are identified as planned, not implemented.</p>
+      </aside>
 
-        <!-- Abstract Card -->
-        <blockquote style="margin-bottom: 40px;">
-          <strong>Working abstract:</strong> This draft explores a proposed architecture for routing conversion events through a content-management system. It outlines design questions around event handling, first-party routing, and the evaluation needed to assess the approach. Implementation details and evaluation are still in progress; this draft does not report empirical results.
-        </blockquote>
+      <nav class="research-toc" aria-label="Paper sections">
+        <strong>In this draft</strong>
+        <a href="#abstract">Abstract</a>
+        <a href="#introduction">Introduction</a>
+        <a href="#problem-setting">Problem setting</a>
+        <a href="#architecture">System architecture</a>
+        <a href="#permission-ladder">Permission ladder</a>
+        <a href="#mecha">mecha_ hardware layer</a>
+        <a href="#hive">Hive layer</a>
+        <a href="#threat-model">Threat model</a>
+        <a href="#implementation">Implementation status</a>
+        <a href="#evaluation">Evaluation plan</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#references">References</a>
+      </nav>
 
-        <!-- Paper Body Content -->
-        <article class="research-article">
+      <div class="research-body">
+        <section id="abstract">
+          <h2>Abstract</h2>
+          <p>Large language models are increasingly proposed as planners for autonomous systems, but connecting one to physical hardware raises problems of authority, auditability, and latency. This paper describes R.A.T.U.L. (Reconnaissance &amp; Autonomous Tactical Unified Legend), an architecture in which a central LLM planner, the Hive SLLM, coordinates a swarm of 100 or more drones for peaceful space exploration, such as Mars surveying and the detection, tracking, and characterization of asteroid hazards.</p>
+          <p>The LLM never sits inside a control loop. Instead, a small C gatekeeper, sealed by a cryptographic hash, enforces a permission ladder, a budget cap, and human-approval gates, and records every decision in a hash-chained audit log. Plans execute inside pre-approved envelopes and travel over a delay-tolerant link. This draft presents the design, a working simulated implementation, and an evaluation plan. Results are future work.</p>
+        </section>
 
-          <h2>I. Introduction</h2>
-          <p>
-            The tracking and analytics landscape is undergoing a major paradigm shift driven by privacy-first browser engineering. Standard practices of importing third-party browser-side script libraries directly to pages are proving insufficient as browser policies tighten.
-          </p>
-          <h3>The Convergence of Modern Tracking Obstacles</h3>
+        <section id="introduction">
+          <h2>1. Introduction</h2>
+          <p>A single LLM can serve millions of users at once. This work asks whether one such model can coordinate a hundred or more physical agents, each with its own identity and role, in an environment where real-time human control is impossible. The target setting is space exploration, where a satellite or orbital relay links the swarm to Earth and one-way delay can reach many minutes.</p>
+          <p>The central design principle is that the LLM is a planner, not a pilot. Fast control stays on each drone, while the LLM works at the strategic level: interpreting goals, building plans, assigning work groups, and reasoning over summarized reports. Deterministic code checks every proposed action before it can reach hardware.</p>
+          <h3>Contributions</h3>
           <ul>
-            <li><strong>Client-Side Script Interception:</strong> Ad-blockers block network requests to known third-party tracking domains (e.g., Meta, TikTok, Google Analytics) by analyzing hostnames.</li>
-            <li><strong>ITP Storage Sandbox Restrictions:</strong> WebKit's ITP caps the lifespan of client-side cookies set via JavaScript string manipulation (<code>document.cookie</code>) to a strict 7-day or 24-hour window if arriving from an ad-click landing page.</li>
-            <li><strong>The Cost of Cloud Alternatives:</strong> Traditional server-side setups require routing events through a secondary cloud abstraction layer (such as Google Cloud Platform or Stape.io). This model burdens small to mid-sized businesses with significant recurring data processing costs.</li>
+            <li>A permission-gated architecture for LLM-coordinated hardware, built around a staged permission ladder with human-approval gates.</li>
+            <li>A tamper-evident control core: a binary genome sealed with SHA-256 and a hash-chained, append-only audit log.</li>
+            <li>The <code>mecha_</code> protocol: a compact hardware abstraction layer with short command codes and unique drone and group addressing.</li>
+            <li>Bounded autonomy for delayed links, using pre-approved envelopes, store-and-forward messaging, and safe-mode fallback.</li>
           </ul>
-          <p>
-            <strong>ServerTrack</strong> addresses these challenges by shifting the tracking paradigm from cloud-based event brokers to localized edge compute nodes embedded directly within the content renderer.
-          </p>
+          <p><strong>Scope:</strong> R.A.T.U.L. is designed for peaceful exploration and hazard monitoring. It does not include weapons or systems intended to harm people.</p>
+        </section>
 
-          <hr />
+        <section id="problem-setting">
+          <h2>2. Problem Setting and Constraints</h2>
+          <p>The Mars environment drives the architecture:</p>
+          <ul>
+            <li><strong>Link delay:</strong> one-way light time between Earth and Mars varies with orbital geometry, from roughly 3 to 22 minutes. Round trips make live human-in-the-loop control impractical.</li>
+            <li><strong>Blackouts:</strong> orbital relays create regular gaps in coverage, and solar conjunction interrupts communication for about two weeks every 26 months or so.</li>
+            <li><strong>Navigation:</strong> there is no GPS, so drones rely on visual odometry, terrain mapping, and shared position estimates.</li>
+            <li><strong>Environment:</strong> thin atmosphere, dust, cold, radiation, and tight power budgets make diagnostics and fault handling essential.</li>
+          </ul>
+          <p>These constraints motivate onboard autonomy that is bounded but sufficient to operate for days without contact, asynchronous human oversight, and an audit trail that Earth can verify after the link reopens.</p>
+        </section>
 
-          <h2>II. Macro-Architecture & Pipeline Design</h2>
-          <p>
-            The platform architecture rejects monolithic handler designs in favor of a decoupled pipeline model. This isolation ensures that front-end capture hooks are completely separated from third-party serialization endpoints.
-          </p>
+        <section id="architecture">
+          <h2>3. System Architecture</h2>
+          <h3>Overview</h3>
+          <p>The design has three parts. The <strong>seed</strong> is a small portable blueprint (hosted on a pendrive in the current prototype) containing the genome, gatekeeper, and Hive layer. The <strong>brain</strong> is a pretrained base LLM used as the planner; the seed directs the model but cannot create intelligence by itself. The <strong>swarm</strong> is the set of drones, each reached through the <code>mecha_</code> hardware layer. Every proposed action passes through the gatekeeper before it can reach that layer.</p>
+          <figure>
+            <img src="/media/research/ratul-architecture.png" alt="Architecture diagram showing Earth operators communicating with a Hive SLLM planner over a delay-tolerant link. Proposed actions pass through a C gatekeeper with a sealed genome, permission ladder, budget and human gates, hash-chained audit log, and kill switch before reaching the mecha_ hardware layer and four drone groups." width="1064" height="871" loading="lazy">
+            <figcaption>Figure 1. R.A.T.U.L. architecture: planner proposals pass through the C gatekeeper before reaching simulated drone groups via the <code>mecha_</code> layer.</figcaption>
+          </figure>
 
-          <!-- Decoupled Pipeline Visual Flowchart Diagram -->
-          <div class="diagram-card">
-            <div class="diagram-title">Decentralized Event Routing Pipeline</div>
-            <div class="pipeline-visual">
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">1. Ingestion</div>
-                <div class="pipeline-step-desc">REST API / Server Hook normalization</div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">2. Signal Enrichment</div>
-                <div class="pipeline-step-desc">Server-side request/metadata extract</div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">3. State Analysis</div>
-                <div class="pipeline-step-desc">Time-bucket crypto deduplication</div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">4. Dispatch</div>
-                <div class="pipeline-step-desc">CAPI serialization & network routing</div>
-              </div>
-            </div>
-          </div>
+          <h3>Genome and gatekeeper</h3>
+          <p>The genome is a compact binary file containing a magic marker, version, permission stage, cloud-spend budget, and identity string, followed by a SHA-256 seal over the preceding data. The C gatekeeper refuses to run if the seal does not match. Hard laws are compiled into the gatekeeper binary and cannot be edited through the genome payload. A file named <code>KILL</code> beside the binary halts all actions. The system fails closed: if the gatekeeper is missing or returns an error, the action is denied.</p>
+          <p>Every decision is appended to an audit log whose entries include the previous entry's hash. Editing or deleting an earlier line breaks the chain, after which the gatekeeper refuses to operate.</p>
+        </section>
 
-          <p>
-            The system organizes its operational lifecycle into four distinct stages:
-          </p>
-          <h4>1. Ingestion & Normalization</h4>
-          <p>
-            Events enter the system via two distinct vectors: internal server-side transactional action hooks (e.g., WooCommerce checkouts, order mutations) or client-side interactions proxied via a localized first-party REST API wrapper (<code>/wp-json/servertrack/v1/pixel/...</code>). Raw payloads are immediately parsed and mapped into a standardized, internal <code>ServerTrack_Event</code> Data Transfer Object (DTO).
-          </p>
-          <h4>2. Signal Enrichment</h4>
-          <p>
-            Once normalized, the event data undergoes automated server-side enrichment. The system extracts deep contextual metadata, calculating Customer Lifetime Value (LTV) and parsing HTTP request fields to pull real user tracking signals (like IP address, user-agent, and cookie identifiers) in a secure manner.
-          </p>
-          <h4>3. State Analysis & Deduplication</h4>
-          <p>
-            The platform matches client-side and server-side events using order numbers or transient event IDs to ensure data accuracy. It handles duplicates using a specialized time-bucket validation engine, preventing redundant data processing.
-          </p>
-          <h4>4. Serialization & Target Dispatch</h4>
-          <p>
-            The final stage hands off validated events to platform-specific classes (located within the <code>platforms/</code> directory). These classes serialize the data to match the unique API schemas of networks like Meta, TikTok, Google, LinkedIn, Pinterest, and Snapchat.
-          </p>
-
-          <hr />
-
-          <h2>III. Technical Methodology & Core Subsystems</h2>
-          
-          <h3>A. First-Party Routing and Browser Privacy Constraints</h3>
-          <p>
-            This draft examines whether site-side event handling can be useful when client-side scripts are restricted. First-party processing does not override user choice, browser privacy controls, applicable laws, or advertising-platform requirements.
-          </p>
-          <p>
-            Any handling of advertising identifiers should be purpose-limited, consent-aware, and use retention periods that comply with relevant requirements. This draft does not claim that server-side cookies bypass browser protections or extend browser retention windows.
-          </p>
-
-          <h3>B. Cryptographic Time-Bucket Deduplication</h3>
-          <p>
-            Parallel web and server tracking runs the risk of double-counting actions like product views or add-to-cart events. The deduplication framework resolves this using two distinct strategies:
-          </p>
-          <ol>
-            <li><strong>Transactional Validation:</strong> Uses hard identifiers (such as a database-backed order ID or subscription hash) to reliably match actions.</li>
-            <li><strong>Transient Action Deduplication:</strong> Uses a time-windowed hashing algorithm to generate matching event IDs across parallel tracking streams without requiring heavy database read/write cycles.</li>
-          </ol>
-          <p>
-            The mathematical model for transient deduplication calculates hashes within a fixed time window:
-          </p>
-
-          <!-- Mathematical Display Block -->
-          <div class="math-block">
-            H = SHA256( E<sub>name</sub> &parallel; I<sub>ext</sub> &parallel; P<sub>id</sub> &parallel; &lfloor; T / B<sub>s</sub> &rfloor; )
-          </div>
-
-          <p>
-            Where <code>E<sub>name</sub></code> represents the standardized event string, <code>I<sub>ext</sub></code> is the user's IP or browser fingerprint, <code>P<sub>id</sub></code> is the product identifier, <code>T</code> is the Unix timestamp, and <code>B<sub>s</sub></code> is the bucket size parameter set to a strict 300 seconds (5 minutes).
-          </p>
-          <p>
-            Any browser-side and server-side tracking calls that fall within the same 5-minute window generate identical cryptographic tokens. This allows duplicate requests to be immediately identified and safely dropped at the edge.
-          </p>
-
-          <h3>C. Application-Layer Resilience Framework</h3>
-          <p>
-            Operating an analytics proxy directly on a business's core web server requires strict application-layer defenses to protect server performance and ensure regulatory compliance.
-          </p>
-
-          <!-- Styled Comparison Table -->
-          <div class="research-table-wrapper">
-            <table class="research-table">
-              <thead>
-                <tr>
-                  <th>Defense Vector</th>
-                  <th>Implementation Strategy</th>
-                  <th>Technical Goal</th>
-                </tr>
-              </thead>
+        <section id="permission-ladder">
+          <h2>4. Permission Ladder</h2>
+          <p>Permission is staged. Higher stages add capabilities; the highest-risk actions retain human approval gates.</p>
+          <div class="research-table-wrap">
+            <table>
+              <thead><tr><th>Stage</th><th>Newly allowed actions</th><th>Human approval</th></tr></thead>
               <tbody>
-                <tr>
-                  <td><strong>DDoS Mitigation</strong></td>
-                  <td>Token Bucket Rate Limiting</td>
-                  <td>Protects internal application pools from traffic spikes or malicious flood attacks.</td>
-                </tr>
-                <tr>
-                  <td><strong>Data Privacy</strong></td>
-                  <td>In-Memory PII Stripping</td>
-                  <td>Uses regular expressions to scan data arrays and wipe sensitive information before logging or transmission.</td>
-                </tr>
-                <tr>
-                  <td><strong>Fault Isolation</strong></td>
-                  <td>Cron Backoff Queuing</td>
-                  <td>Shifts failed API calls into an asynchronous background queue, preventing network timeouts from slowing down the user experience.</td>
-                </tr>
+                <tr><td>0</td><td>None; all actions denied</td><td>Not applicable</td></tr>
+                <tr><td>1</td><td>Local compute; hardware read (find, diagnose); self-modification</td><td>Required for self-modification</td></tr>
+                <tr><td>2</td><td>Cloud spend (budget capped); hardware connect</td><td>Required if one spend exceeds 20% of the budget</td></tr>
+                <tr><td>3</td><td>Network read</td><td>Not required</td></tr>
+                <tr><td>4</td><td>Network write; hardware control</td><td>Always required</td></tr>
               </tbody>
             </table>
           </div>
+          <figure>
+            <img src="/media/research/ratul-permission-ladder.png" alt="Simulation figure showing gatekeeper decisions for eight action types across permission stages 0 to 4: actions move from denied to allowed as permissions rise, while self-modification and high-risk network write and hardware control require a human." width="1300" height="720" loading="lazy">
+            <figcaption>Figure 2. Gatekeeper verdicts by permission stage from the C prototype. Cloud spend was tested with a 100-cent request against a 5,000-cent budget. This is a prototype simulation output, not a physical-system experiment.</figcaption>
+          </figure>
+        </section>
 
-          <hr />
+        <section id="mecha">
+          <h2>5. The <code>mecha_</code> Hardware Layer</h2>
+          <p>Commands follow the grammar <code>mecha_&lt;code&gt;_&lt;target&gt;</code>. Current codes are <code>c0</code> (connect), <code>ds1</code> (diagnose), and <code>1x</code> (find and list all hardware). A target can be <code>all</code>, a group such as <code>group:A</code>, or one drone ID such as <code>A-001</code>.</p>
+          <p>Each command passes one gatekeeper check before a driver is called. The gatekeeper action depends on risk class: find and diagnose are read-only, connect requires a higher stage, and control actions require the highest stage and a human. Hardware access uses a driver interface with three methods—discover, connect, and diagnose—so the simulated driver can be replaced by a real one in future work.</p>
+        </section>
 
-          <h2>IV. Advanced Multi-Dimensional Identity Graphing & Entity Resolution</h2>
-          <p>
-            Maximizing Event Match Quality (EMQ) scores across modern ad platform graphs (e.g., Meta Advanced Matching, Google Enhanced Conversions) requires an engine capable of continuous identity resolution. The client browser frequently hides or completely blocks user identity data due to short-lived sessions or strict data sandboxing. ServerTrack resolves this by operating an inline identity graph directly at the application database layer.
-          </p>
-
-          <!-- Identity Graph Assembly Diagram -->
-          <div class="diagram-card">
-            <div class="diagram-title">Multi-Dimensional Identity Graph Assembly</div>
-            <div style="display: flex; flex-direction: column; gap: 20px; align-items: center; margin: 20px 0;">
-              <div style="display: flex; justify-content: space-around; width: 100%; gap: 16px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 140px; background: rgba(255,255,255,0.01); border: 1px dashed var(--border-color); padding: 12px; border-radius: 8px; text-align: center;">
-                  <strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; margin-bottom: 4px;">Deterministic</strong>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">Email / Phone / Billing Info</span>
-                </div>
-                <div style="flex: 1; min-width: 140px; background: rgba(255,255,255,0.01); border: 1px dashed var(--border-color); padding: 12px; border-radius: 8px; text-align: center;">
-                  <strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; margin-bottom: 4px;">Behavioral</strong>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">Cookie Session ID / Cart Tokens</span>
-                </div>
-                <div style="flex: 1; min-width: 140px; background: rgba(255,255,255,0.01); border: 1px dashed var(--border-color); padding: 12px; border-radius: 8px; text-align: center;">
-                  <strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; margin-bottom: 4px;">Ephemeral</strong>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">Client IP / User Agent / FBC</span>
-                </div>
-              </div>
-              <div class="pipeline-arrow" style="transform: rotate(90deg); margin: 0;">➔</div>
-              <div class="pipeline-step" style="max-width: 320px; border-color: var(--accent-cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);">
-                <div class="pipeline-step-title">ServerTrack Identity Graph Engine</div>
-                <div class="pipeline-step-desc">Normalizes parameters, computes SHA-256 primitives, resolves transient profiles deterministically at checkout</div>
-              </div>
-            </div>
-          </div>
-
-          <h3>A. Identifier Normalization and Cryptographic Primitives</h3>
-          <p>
-            The <code>ServerTrack_Hasher</code> and <code>ServerTrack_Identity</code> subsystems process and normalize identity fragments dynamically before they hit the server memory footprint. Standard text formatting errors (such as trailing spaces, inconsistent casing, or regional country code formatting) drastically decrease data matching rates.
-          </p>
-          <p>
-            The plugin normalizes inputs using a strict sanitization protocol:
-          </p>
-          <ol>
-            <li><strong>String Transformation:</strong> Trims all whitespace, forces lowercasing, and eliminates punctuation from phone inputs.</li>
-            <li><strong>International Standardization:</strong> Formats phone strings using E.164 specifications via server-side lookup tables.</li>
-            <li><strong>Cryptographic Hashing:</strong> Computes non-reversible SHA-256 hashes on the standardized strings before serialization.</li>
-          </ol>
-          
-          <div class="math-block">
-            V<sub>id</sub> = [ SHA256(E<sub>normalized</sub>), SHA256(P<sub>normalized</sub>), SHA256(FN) &parallel; SHA256(LN), IP<sub>v4/v6</sub>, UserAgent ]<sup>T</sup>
-          </div>
-
-          <p>
-            This multi-layered vector provides ad platform downstream servers with highly accurate data points for cross-device identity mapping, even when browser scripts fail to pass basic user information.
-          </p>
-
-          <h3>B. Transient and Persistent Graph Assembly</h3>
-          <p>
-            When a non-authenticated user browses the web application, the <code>ServerTrack_CookieHelper</code> assigns a unique first-party identifier. This structural token tracks user actions across distinct visits and bridges the gap when the user's local session shifts.
-          </p>
+        <section id="hive">
+          <h2>6. The Hive Layer</h2>
           <ul>
-            <li><strong>The Transient Phase:</strong> The system maps user actions (like <code>ViewContent</code> or <code>AddToCart</code>) to anonymous identifiers, such as client IP addresses, browser cookies, and device fingerprints.</li>
-            <li><strong>The Deterministic Pivot:</strong> The moment the user provides an authentic identity signal—such as entering an email address during checkout or interacting with a form—the <code>ServerTrack_Enrichment</code> module merges the historical anonymous profile into a permanent user record.</li>
+            <li><strong>Registry:</strong> unique IDs such as <code>A-001</code> and work groups. The current simulation has 100 drones: aerial scouts (group A, 40), ground rovers (B, 30), relay nodes (C, 20), and inspection drones (D, 10).</li>
+            <li><strong>Task allocation:</strong> a pluggable allocator. The baseline is a greedy auction where eligible drones bid based on distance and battery level; the lowest bid wins.</li>
+            <li><strong>Pre-approved envelope:</strong> bounded permissions defined ahead of time, including allowed groups, maximum radius, minimum battery, and expiry. Onboard execution is allowed only inside the envelope; an expired envelope triggers safe mode.</li>
+            <li><strong>Delay-tolerant link simulator:</strong> models one-way delay, blackout windows, and store-and-forward delivery, in the spirit of the Bundle Protocol.</li>
           </ul>
+          <figure>
+            <img src="/media/research/ratul-delay-tolerant-link.png" alt="Simulated message delivery time over a Mars-style link with a 13-minute one-way delay and a blackout from 1,000 to 5,000 seconds. Messages sent during the blackout wait until the link reopens." width="1300" height="720" loading="lazy">
+            <figcaption>Figure 3. Simulated store-and-forward behavior with a 780-second one-way delay and a blackout from 1,000 to 5,000 seconds. A message sent at blackout start waits for the link to reopen.</figcaption>
+          </figure>
+          <p>Figure 3 illustrates the behavior the pre-approved envelope is designed to tolerate: a message sent outside the blackout arrives after the normal delay, while a message sent at blackout start is held until the link reopens.</p>
+          <figure>
+            <img src="/media/research/ratul-task-allocation.png" alt="Simulated map of 100 color-coded drones and 16 survey and inspection task targets. Lines connect each task to an assigned drone in the matching group." width="1300" height="1000" loading="lazy">
+            <figcaption>Figure 4. Greedy-auction task assignment in a simulated 100-drone fleet. The figure shows 16 generated tasks assigned to drones in the matching groups; positions are arbitrary simulation units.</figcaption>
+          </figure>
+        </section>
 
-          <hr />
+        <section id="threat-model">
+          <h2>7. Threat Model</h2>
+          <p>This threat model is a draft and will be expanded.</p>
+          <ul>
+            <li><strong>Tampered genome:</strong> detected by the hash seal; the gatekeeper halts.</li>
+            <li><strong>Rewritten history:</strong> detected by audit-chain verification; the gatekeeper halts.</li>
+            <li><strong>Runaway resource use:</strong> bounded by the budget cap and human gates on large spends.</li>
+            <li><strong>Unsafe or mistaken LLM output:</strong> every proposed action passes through the gatekeeper, which fails closed.</li>
+            <li><strong>Loss of contact or expired authority:</strong> envelope expiry moves the swarm to safe mode.</li>
+            <li><strong>Hijacked command channel:</strong> signed commands with a cryptographic key per drone are a planned mitigation and are not yet implemented.</li>
+          </ul>
+        </section>
 
-          <h2>V. Asynchronous State-Machine Serialization & Post-Purchase Lifecycles</h2>
-          <p>
-            Most client-side tracking configurations assume conversion tracking ends immediately after the initial checkout action. However, actual e-commerce operations include ongoing post-purchase status changes that happen entirely behind the scenes. Because client-side pixels cannot monitor backend application changes, they fail to track these critical updates.
-          </p>
-          <p>
-            ServerTrack addresses this blind spot by hooking directly into core backend event loops (such as WooCommerce payment state machines and server-side subscription renewals).
-          </p>
+        <section id="implementation">
+          <h2>8. Implementation Status</h2>
+          <p>The current prototype consists of a C core of roughly 400 lines with no dependencies and a Python Hive layer using only the standard library. A demonstration runs a 100-drone simulation through the gatekeeper: it discovers, connects, and diagnoses drones through <code>mecha_</code> commands, allocates survey tasks, sends plans over a delayed link with a blackout window, and checks them against an envelope.</p>
+          <p>Tests so far confirm expected gatekeeper decisions (Figure 2), detection of genome and audit-log tampering, and the kill switch. All hardware is simulated, and no LLM planner is integrated yet. Figures 2–4 are outputs from running the prototype, not hardware experiments; they should not be read as evidence of real-world performance.</p>
+        </section>
 
-          <h3>A. Asynchronous Subscription Ingestion and Event Loops</h3>
-          <p>
-            For subscription businesses, recurring renewals occur via background cron routines without any front-end user presence. The <code>ServerTrack_Woo_Renewals</code> module captures these background loops natively.
-          </p>
-          <p>
-            When an automated renewal fires:
-          </p>
+        <section id="evaluation">
+          <h2>9. Evaluation Plan</h2>
+          <p>Future work will test the following hypotheses in simulation, starting with 10 drones and scaling to 100 or more, using a flight-stack simulator such as PX4 or ArduPilot software-in-the-loop with Gazebo or AirSim:</p>
+          <ul>
+            <li><strong>H1 — Policy enforcement:</strong> the gatekeeper blocks all out-of-policy actions under injected faults and malformed inputs (fuzzing).</li>
+            <li><strong>H2 — Delay tolerance:</strong> task completion degrades gracefully as one-way delay and blackout length increase.</li>
+            <li><strong>H3 — Allocation quality:</strong> alternative allocators, such as consensus-based assignment, outperform the greedy-auction baseline in completion time and robustness to drone loss.</li>
+          </ul>
+          <p>Planned metrics are task completion rate, time to completion, the number of out-of-envelope actions attempted and blocked, recovery time after blackout, and audit-verification success. These are evaluation plans, not reported results.</p>
+        </section>
+
+        <section id="limitations">
+          <h2>10. Limitations</h2>
+          <ul>
+            <li>Everything is simulated; no real drones, sensors, or radio links are used yet.</li>
+            <li>The LLM planner is not integrated; the current allocator is a classical algorithm.</li>
+            <li>Security is incomplete: per-drone cryptographic identity and signed commands are planned.</li>
+            <li>The asteroid-hazard use case is limited to detection, tracking, and characterization at the architecture level.</li>
+          </ul>
+        </section>
+
+        <section id="roadmap">
+          <h2>11. Roadmap</h2>
           <ol>
-            <li>The engine catches the system event hook before data reaches the database.</li>
-            <li>It queries historical order records to pull the original attribution parameters (e.g., <code>fbclid</code>, original click tokens).</li>
-            <li>It creates a synthetic conversion payload, inserts the original tracking tokens, and pushes the event to the dispatch queue asynchronously.</li>
+            <li>Integrate an LLM planner that proposes plans through tool calls, validated by the gatekeeper.</li>
+            <li>Implement and compare alternative allocation algorithms.</li>
+            <li>Add signed commands and per-drone keys.</li>
+            <li>Build the simulation environment and run the evaluation plan.</li>
           </ol>
+        </section>
 
-          <h3>B. Financial Reconciliation Vectors</h3>
-          <p>
-            Tracking accuracy drops significantly when accounting systems fail to reflect transaction updates, such as order cancellations or refunds. The <code>ServerTrack_Woo_Partial_Refund</code> component resolves this by mapping transaction adjustments back to advertising platforms in real time.
-          </p>
+        <section id="references">
+          <h2>12. References</h2>
+          <p>References are to be verified and completed before any submission.</p>
+          <ol>
+            <li>Bundle Protocol Version 7, IETF RFC 9171.</li>
+            <li>Choi, H.-L., Brunet, L., and How, J. P. “Consensus-Based Decentralized Auctions for Robust Task Allocation.” <em>IEEE Transactions on Robotics</em>, 25(4), 2009.</li>
+            <li>PX4 Autopilot and ArduPilot open-source flight stacks (documentation).</li>
+          </ol>
+        </section>
 
-          <!-- Financial Reconciliation Diagram -->
-          <div class="diagram-card">
-            <div class="diagram-title">Financial Reconciliation Lifecycles</div>
-            <div class="pipeline-visual">
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">1. Refund Hook</div>
-                <div class="pipeline-step-desc">Backend event triggered</div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">2. Transaction ID</div>
-                <div class="pipeline-step-desc">Extracts _ST_TX_ID from DB</div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">3. Value Delta</div>
-                <div class="pipeline-step-desc">Calculates ΔV = V<sub>orig</sub> - V<sub>ref</sub></div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">4. Dispatch</div>
-                <div class="pipeline-step-desc">Restitution sent via CAPI queue</div>
-              </div>
-            </div>
-          </div>
-
-          <p>
-            Ad networks use this data loop to dynamically update and optimize conversion values within their ad management dashboards.
-          </p>
-
-          <hr />
-
-          <h2>VI. Non-Interactive Event Captures & Cart Abandonment Subsystems</h2>
-          <p>
-            The platform extends standard analytics by tracking passive user intent and non-interactive sessions without impacting page speed or performance.
-          </p>
-          
-          <h3>A. Predictive High-Fidelity Cart Abandonment Routing</h3>
-          <p>
-            Traditional abandonment systems rely on heavy JavaScript listeners to catch when a user's mouse leaves the screen area. ServerTrack approaches this differently by tracking user intent directly on the host server using <code>class-servertrack-woo-abandonment.php</code>.
-          </p>
-
-          <!-- Cart Abandonment Flow -->
-          <div class="diagram-card">
-            <div class="diagram-title">Predictive Cart Abandonment Flow</div>
-            <div class="pipeline-visual">
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">1. Intent Capture</div>
-                <div class="pipeline-step-desc">User wishlist/cart action cached</div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">2. Server Monitor</div>
-                <div class="pipeline-step-desc">Cron monitor active (15m pause)</div>
-              </div>
-              <div class="pipeline-arrow">➔</div>
-              <div class="pipeline-step">
-                <div class="pipeline-step-title">3. CAPI Abandon Hook</div>
-                <div class="pipeline-step-desc">Payload sent to ad nodes asynchronously</div>
-              </div>
-            </div>
-          </div>
-
-          <p>
-            Ad networks use this immediate data stream to target retargeting ads to users who abandon their carts, running the entire process asynchronously to avoid slowing down the user's front-end experience.
-          </p>
-
-          <h3>B. High-Fidelity Wishlist Metric Ingestion</h3>
-          <p>
-            The system uses the <code>ServerTrack_Woo_Wishlist</code> module to capture customer interest trends before users start the checkout process. It intercepts server database actions when items are added to wishlists, routing these intent signals directly to ad network catalog engines. This gives product optimization algorithms access to clean performance data long before a user initiates a purchase.
-          </p>
-
-          <hr />
-
-          <h2>VII. System Resilience, Rate Limiting, and Security Hardening</h2>
-          <p>
-            To manage intensive data processing without overloading the core application server, ServerTrack implements multiple application-layer safety measures.
-          </p>
-          
-          <h3>A. Token-Bucket Flow Controls</h3>
-          <p>
-            The public webhook endpoint features an integrated Token Bucket algorithm designed to defend against traffic spikes and denial-of-service attempts.
-          </p>
-          <p>
-            The flow-control algorithm restricts request volume based on a strict mathematical framework:
-          </p>
-
-          <div class="math-block">
-            B<sub>t</sub> = min( B<sub>max</sub>, B<sub>t-&Delta;t</sub> + r &middot; &Delta;t )
-          </div>
-
-          <p>
-            Where <code>B<sub>t</sub></code> represents the current count of available execution tokens, <code>B<sub>max</sub></code> defines the maximum burst ceiling threshold for incoming API traffic, and <code>r</code> is the calculated replenishment rate constant, scaling with elapsed processing time <code>&Delta;t</code>.
-          </p>
-          <p>
-            If an incoming API request arrives when <code>B<sub>t</sub> &lt; 1</code>, the edge routing gateway immediately drops the request and throws an HTTP <code>429 Too Many Requests</code> error, protecting the application server's compute cycles.
-          </p>
-
-          <h3>B. High-Fidelity PII Redaction Engine</h3>
-          <p>
-            To maintain regulatory data privacy compliance, the proxy system processes all payloads through a data protection routine before saving any logs or diagnostics.
-          </p>
-
-          <!-- PHP Redaction Code Block -->
-          <div class="code-card" style="margin: 32px 0;">
-            <div class="code-card-header">
-              <div class="window-dot red"></div>
-              <div class="window-dot yellow"></div>
-              <div class="window-dot green"></div>
-              <span class="window-title">class-servertrack-privacy.php</span>
-            </div>
-            <pre class="code-card-content"><code><span class="code-keyword">public function</span> <span class="code-function">clean_pii_payload_recursive</span>($data) {
-    <span class="code-keyword">foreach</span> ($data <span class="code-keyword">as</span> $key => $value) {
-        <span class="code-keyword">if</span> (is_array($value)) {
-            $data[$key] = $this->clean_pii_payload_recursive($value);
-        } <span class="code-keyword">else</span> {
-            <span class="code-comment">// Regex filtering matching pattern variations (e.g. credit cards)</span>
-            <span class="code-keyword">if</span> (preg_match(<span class="code-string">'/(?:4[0-9]{12}(?:[0-9]{3})?)/'</span>, $value)) {
-                $data[$key] = <span class="code-string">'[REDACTED_CARD_SIGNATURE]'</span>;
-            }
-        }
-    }
-    <span class="code-keyword">return</span> $data;
-}</code></pre>
-          </div>
-
-          <p>
-            This structural verification step blocks sensitive user records from accidentally being written to application logs, ensuring compliance with global privacy regulations.
-          </p>
-
-          <hr />
-
-          <h2>VIII. Evaluation Plan (In Progress)</h2>
-          <p>
-            A reproducible evaluation plan is being developed. A final version should describe the test environment, event definitions, sample size, comparison method, and limitations before reporting any measurements. No experiment results are reported in this draft.
-          </p>
-
-          <hr />
-
-          <h2>IX. Conclusion</h2>
-          <p>
-            This draft explores whether a content-management framework can support first-party event routing. Implementation, privacy review, and controlled evaluation are still needed before drawing conclusions about measurement accuracy, resilience, or cost.
-          </p>
-
-        </article>
-
-        <!-- Back Link Button at bottom -->
-        <div style="margin-top: 60px;">
-          <a href="/" class="back-home-link cursor-hover-scale">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            Back to Portfolio
-          </a>
-        </div>
-
+        <section class="research-changelog" aria-labelledby="changelog-heading">
+          <h2 id="changelog-heading">Change log</h2>
+          <ul>
+            <li>December 16, 2026: v0.2, added Figures 1–4 (architecture, permission ladder, delay-tolerant link, task allocation).</li>
+            <li>December 16, 2026: v0.1, initial draft from the project design and the v0.2 prototype.</li>
+          </ul>
+        </section>
       </div>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <div class="container footer-container">
-          <p class="footer-copy">&copy; 2026 Yaser Ahmmed Ratul. All rights reserved.</p>
-          <div class="footer-links">
-            <a href="/" class="footer-link">Home</a>
-            <a href="/field-notes" class="footer-link" style="color: var(--accent-cyan); font-weight: 700;">Research</a>
-            <a href="/gallery" class="footer-link">Gallery</a>
-            <a href="/#contact" class="footer-link">Contact</a>
-          </div>
-          <div class="footer-socials">
-            <a href="https://www.linkedin.com/in/yaratul2004/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-link cursor-hover-scale">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </a>
-            <a href="https://www.facebook.com/yaratul2004/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-social-link cursor-hover-scale">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-              </svg>
-            </a>
-            <a href="https://www.instagram.com/i.m.ratul/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-social-link cursor-hover-scale">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <a href="https://x.com/yaratul2004" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="footer-social-link cursor-hover-scale">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4l11.733 16h4.267l-11.733 -16z M4 20l6.768 -6.768 M20 4l-6.768 6.768"></path>
-              </svg>
-            </a>
-          </div>
-          <p class="footer-design">Designed & Built with GSAP</p>
-        </div>
-
-        <!-- Responsive Trustpilot Standard Widget -->
-        <div class="footer-container">
-          <div class="footer-trustpilot" style="border-bottom: none; padding-bottom: 0.5rem;">
-            <!-- TrustBox widget - Review Collector -->
-            <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="686954b4ca40503a05871ca2" data-style-height="52px" data-style-width="100%" data-token="5e61b260-78fb-45fa-8cd7-0b214f91644c">
-              <a href="https://www.trustpilot.com/review/yaratul.com" target="_blank" rel="noopener">Trustpilot</a>
-            </div>
-            <!-- End TrustBox widget -->
-          </div>
-        </div>
-      </footer>
-
-    </main>
-  </div>
-
-  <!-- Theme Color Accent Switcher -->
-  <div class="theme-switcher-container" id="theme-switcher">
-    <span class="switcher-title">Theme Accent</span>
-    <div class="theme-buttons">
-      <button class="theme-btn theme-cyan active cursor-hover-scale" data-theme="cyan" title="Volt Cyan" aria-label="Cyan Accent"></button>
-      <button class="theme-btn theme-emerald cursor-hover-scale" data-theme="emerald" title="Neon Emerald" aria-label="Emerald Accent"></button>
-      <button class="theme-btn theme-magenta cursor-hover-scale" data-theme="magenta" title="Cyber Magenta" aria-label="Magenta Accent"></button>
-      <button class="theme-btn theme-amber cursor-hover-scale" data-theme="amber" title="Liquid Amber" aria-label="Amber Accent"></button>
-    </div>
-  </div>
-
-  <!-- Cookie Consent Banner -->
-  <div id="cookie-consent-banner" class="cookie-consent-banner" aria-hidden="true">
-    <div class="consent-content">
-      <div class="consent-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M12 2a7 7 0 0 0-7 7c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5c0-3.87-3.13-7-7-7z"></path>
-          <circle cx="8.5" cy="8.5" r="1" fill="currentColor"></circle>
-          <circle cx="15.5" cy="8.5" r="1" fill="currentColor"></circle>
-          <circle cx="12" cy="14" r="1.5" fill="currentColor"></circle>
-        </svg>
-      </div>
-      <div class="consent-text">
-        <h4 class="consent-title">Privacy & Cookies</h4>
-        <p class="consent-desc">We use cookies and local storage to optimize your experience and analyze site traffic in compliance with GDPR and global privacy policies.</p>
-      </div>
-    </div>
-    <div class="consent-buttons">
-      <button class="btn-consent reject cursor-hover-scale" id="consent-reject">Reject</button>
-      <button class="btn-consent accept cursor-hover-scale" id="consent-accept">Accept All</button>
-    </div>
-  </div>
-
-  <!-- JavaScript Entry -->
-  <script type="module" src="/main.js"></script>
+    </article>
+  </main>
+  <footer class="site-footer page-width">
+    <div class="footer-contact"><div class="section-label">Write to me</div><a href="mailto:owner@yaratul.com">owner@yaratul.com</a></div>
+    <div class="footer-socials"><a href="https://github.com/yaratul" rel="me noopener noreferrer">GitHub: yaratul</a><a href="https://www.linkedin.com/in/yaratul2004/" rel="me noopener noreferrer">LinkedIn: yaratul2004</a><a href="https://x.com/yaratul2004" rel="me noopener noreferrer">X: @yaratul2004</a></div>
+  </footer>
 </body>
 </html>

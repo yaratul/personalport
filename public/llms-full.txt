@@ -45,7 +45,7 @@ A gadget e-commerce storefront.
 ## Research and guides
 
 - [Research and field notes](https://yaratul.com/field-notes)
-- [Decentralized Edge Routing — Working Draft](https://yaratul.com/research): The research and evaluation are in progress; no measured results are published.
+- [R.A.T.U.L.: A Permission-Gated Hive Architecture for LLM-Coordinated Drone Swarms](https://yaratul.com/research): Living draft v0.2. The architecture targets peaceful space exploration and hazard monitoring. The prototype and Figures 1–4 are simulation-only; no real drones, sensors, or radio links are used, the LLM planner is not integrated, and no experimental results are claimed.
 - [Conversion API setup](https://yaratul.com/conversion-api-setup)
 - [WordPress development and technical SEO](https://yaratul.com/wordpress-development)
 

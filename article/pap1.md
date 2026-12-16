@@ -1,352 +1,127 @@
-# Decentralized Edge Routing: Transforming Content Management Systems into First-Party Privacy-Preserving Conversion Gateways
+# R.A.T.U.L.: A Permission-Gated Hive Architecture for LLM-Coordinated Drone Swarms Under Interplanetary Communication Delay
 
----
+**Author:** Ratul (Yaser Ahmmed Ratul)
+
+**Status:** Living draft v0.2
+**Last updated:** December 16, 2026
+
+> This is a living, unreviewed draft. No experimental results are claimed. The prototype and figures are simulation-only: no real drones, sensors, or radio links are used, and an LLM planner is not integrated. Planned safeguards are marked as planned rather than implemented.
 
 ## Abstract
 
-Modern digital advertising relies heavily on precise user attribution, which is currently threatened by client-side privacy frameworks. Apple's Intelligent Tracking Prevention (ITP) and modern ad-blocking software disrupt traditional tracking by restricting cookie lifespans and blocking third-party scripts. While cloud-hosted server-side tag management offers a workaround, it introduces significant recurring infrastructure costs and data ownership issues.
+Large language models are increasingly proposed as planners for autonomous systems, but connecting one to physical hardware raises problems of authority, auditability, and latency. This paper describes R.A.T.U.L. (Reconnaissance & Autonomous Tactical Unified Legend), an architecture in which a central LLM planner, the Hive SLLM, coordinates a swarm of 100 or more drones for peaceful space exploration, such as Mars surveying and the detection, tracking, and characterization of asteroid hazards. The LLM never sits inside a control loop. Instead, a small C gatekeeper, sealed by a cryptographic hash, enforces a permission ladder, a budget cap, and human-approval gates, and records every decision in a hash-chained audit log. Plans execute inside pre-approved envelopes and travel over a delay-tolerant link. This draft presents the design, a working simulated implementation, and an evaluation plan. Results are future work.
 
-This paper introduces the architecture of **ServerTrack** (referenced in configuration systems as `yaratul2005/fixedv6`), an open-source, decentralized tracking framework. It converts a self-hosted Content Management System (CMS) utilizing WordPress and WooCommerce into a first-party Conversion API (CAPI) data gateway. We examine its pipeline architecture, server-side HTTP state manipulation, cryptographic time-bucket deduplication, and application-layer defenses designed to preserve attribution fidelity with zero added infrastructure overhead.
+## 1. Introduction
 
----
+A single LLM can serve millions of users at once. This work asks whether one such model can coordinate a hundred or more physical agents, each with its own identity and role, in an environment where real-time human control is impossible. The target setting is space exploration, where a satellite or orbital relay links the swarm to Earth and the one-way delay can reach many minutes.
 
-## I. Introduction
+The central design principle is that the LLM is a planner, not a pilot. Fast control stays on each drone, and the LLM works at the strategic level: interpreting goals, building plans, assigning work groups, and reasoning over summarized reports. Everything the planner proposes is checked by deterministic code before it reaches hardware.
 
-The tracking and analytics landscape is undergoing a major paradigm shift driven by privacy-first browser engineering.
+Contributions:
 
-### The Convergence of Modern Tracking Obstacles
+- A permission-gated architecture for LLM-coordinated hardware, built around a staged permission ladder with human-approval gates.
+- A tamper-evident control core: a binary genome sealed with SHA-256 and a hash-chained, append-only audit log.
+- The `mecha_` protocol: a compact hardware abstraction layer with short command codes and unique drone and group addressing.
+- Bounded autonomy for delayed links, using pre-approved envelopes, store-and-forward messaging, and safe-mode fallback.
 
-* **Client-Side Script Interception:** Ad-blockers block network requests to known third-party tracking domains (e.g., Meta, TikTok, Google Analytics) by analyzing hostnames.
-* **ITP Storage Sandbox Restrictions:** WebKit's ITP caps the lifespan of client-side cookies set via JavaScript string manipulation (`document.cookie`) to a strict 7-day or 24-hour window if arriving from an ad-click landing page.
-* **The Cost of Cloud Alternatives:** Traditional server-side setups require routing events through a secondary cloud abstraction layer (such as Google Cloud Platform or Stape.io). This model burdens small to mid-sized businesses with significant recurring data processing costs.
+**Scope:** R.A.T.U.L. is designed for peaceful exploration and hazard monitoring. It does not include weapons or systems intended to harm people.
 
-**ServerTrack** addresses these challenges by shifting the tracking paradigm from cloud-based event brokers to localized edge compute nodes embedded directly within the content renderer.
+## 2. Problem Setting and Constraints
 
----
+- **Link delay:** one-way light time between Earth and Mars varies with orbital geometry, from roughly 3 to 22 minutes. Round trips make live human-in-the-loop control impractical.
+- **Blackouts:** orbital relays create regular gaps in coverage, and solar conjunction interrupts communication for about two weeks every 26 months or so.
+- **Navigation:** there is no GPS, so drones rely on visual odometry, terrain mapping, and shared position estimates.
+- **Environment:** thin atmosphere, dust, cold, radiation, and tight power budgets make diagnostics and fault handling essential.
 
-## II. Macro-Architecture & Pipeline Design
+These constraints motivate onboard autonomy that is bounded but sufficient to operate for days without contact, asynchronous human oversight, and an audit trail that Earth can verify after the link reopens.
 
-The platform architecture rejects monolithic handler designs in favor of a decoupled pipeline model. This isolation ensures that front-end capture hooks are completely separated from third-party serialization endpoints.
+## 3. System Architecture
 
-```
-[Client-Side Actions] ──> (First-Party Endpoint Proxy) ──> [ServerTrack_Event]
-                                                                  │
-[WooCommerce Hooks]  ──> (Server-Side Internal Hooks) ──>       │
-                                                                  ▼
-[External API Nodes] <── (Platform Dispatch Queue) <── (Deduplication Check)
+### Overview
 
-```
+The design has three parts. The **seed** is a small portable blueprint (hosted on a pendrive in the current prototype) containing the genome, gatekeeper, and Hive layer. The **brain** is a pretrained base LLM used as the planner; the seed directs the model but cannot create intelligence by itself. The **swarm** is the set of drones, each reached through the `mecha_` hardware layer. Every proposed action passes through the gatekeeper before it can reach that layer.
 
-The system organizes its operational lifecycle into four distinct stages:
+### Genome and Gatekeeper
 
-### 1. Ingestion & Normalization
+The genome is a compact binary file containing a magic marker, version, permission stage, cloud-spend budget, and identity string, followed by a SHA-256 seal over the preceding data. The C gatekeeper refuses to run if the seal does not match. Hard laws are compiled into the gatekeeper binary and cannot be edited through the genome payload. A file named `KILL` beside the binary halts all actions. The system fails closed: if the gatekeeper is missing or returns an error, the action is denied.
 
-Events enter the system via two distinct vectors: internal server-side transactional action hooks (e.g., WooCommerce checkouts, order mutations) or client-side interactions proxied via a localized first-party REST API wrapper (`/wp-json/servertrack/v1/pixel/...`). Raw payloads are immediately parsed and mapped into a standardized, internal `ServerTrack_Event` Data Transfer Object (DTO).
+Every decision is appended to an audit log whose entries include the previous entry's hash. Editing or deleting an earlier line breaks the chain, after which the gatekeeper refuses to operate.
 
-### 2. Signal Enrichment
+## 4. Permission Ladder
 
-Once normalized, the event data undergoes automated server-side enrichment. The system extracts deep contextual metadata, calculating Customer Lifetime Value (LTV) and parsing HTTP request fields to pull real user tracking signals.
+| Stage | Newly allowed actions | Human approval |
+|---|---|---|
+| 0 | None; all actions denied | Not applicable |
+| 1 | Local compute; hardware read (find, diagnose); self-modification | Required for self-modification |
+| 2 | Cloud spend (budget capped); hardware connect | Required if one spend exceeds 20% of the budget |
+| 3 | Network read | Not required |
+| 4 | Network write; hardware control | Always required |
 
-### 3. State Analysis & Deduplication
+## 5. The `mecha_` Hardware Layer
 
-The platform matches client-side and server-side events using order numbers or transient event IDs to ensure data accuracy. It handles duplicates using a specialized time-bucket validation engine, preventing redundant data processing.
+Commands follow the grammar `mecha_<code>_<target>`. Current codes are `c0` (connect), `ds1` (diagnose), and `1x` (find and list all hardware). A target can be `all`, a group such as `group:A`, or one drone ID such as `A-001`.
 
-### 4. Serialization & Target Dispatch
+Each command passes one gatekeeper check before a driver is called. Find and diagnose are read-only, connect requires a higher stage, and control actions require the highest stage and a human. Hardware access uses a driver interface with three methods—discover, connect, and diagnose—so the simulated driver can be replaced by a real one in future work.
 
-The final stage hands off validated events to platform-specific classes (located within the `platforms/` directory). These classes serialize the data to match the unique API schemas of networks like Meta, TikTok, Google, LinkedIn, Pinterest, and Snapchat.
+## 6. The Hive Layer
 
----
+- **Registry:** unique IDs such as `A-001` and work groups. The current simulation has 100 drones: aerial scouts (group A, 40), ground rovers (B, 30), relay nodes (C, 20), and inspection drones (D, 10).
+- **Task allocation:** a pluggable allocator. The baseline is a greedy auction where eligible drones bid based on distance and battery level; the lowest bid wins.
+- **Pre-approved envelope:** bounded permissions defined ahead of time, including allowed groups, maximum radius, minimum battery, and expiry. Onboard execution is allowed only inside the envelope; an expired envelope triggers safe mode.
+- **Delay-tolerant link simulator:** models one-way delay, blackout windows, and store-and-forward delivery, in the spirit of the Bundle Protocol.
 
-## III. Technical Methodology & Core Subsystems
+The link simulation uses a 780-second one-way delay and a blackout from 1,000 to 5,000 seconds. Messages sent during the blackout wait until the link reopens. A separate simulated fleet figure shows 16 generated tasks assigned to drones in matching groups. These are prototype simulation outputs, not evidence of physical-system performance.
 
-### A. ITP Circumvention via HTTP State Management
+## 7. Threat Model
 
-To bypass the client-side cookie limitations imposed by modern browsers, the system routes tracking parameter management through the application's server-side request lifecycle.
+This threat model is a draft and will be expanded.
 
-When a user clicks an ad containing tracking parameters (such as `fbclid` or `gclid`), the plugin's core components detect these URL parameters during the initial HTTP request parsing phase. Instead of relying on JavaScript to store these identifiers, the helper subsystem modifies the HTTP response headers directly:
+- Tampered genome: detected by the hash seal; the gatekeeper halts.
+- Rewritten history: detected by audit-chain verification; the gatekeeper halts.
+- Runaway resource use: bounded by the budget cap and human gates on large spends.
+- Unsafe or mistaken LLM output: every proposed action passes through the gatekeeper, which fails closed.
+- Loss of contact or expired authority: envelope expiry moves the swarm to safe mode.
+- Hijacked command channel: signed commands with a cryptographic key per drone are a planned mitigation and are not yet implemented.
 
-```php
-// Conceptual view of server-side state intervention
-public function set_first_party_cookie($cookie_name, $value) {
-    setcookie(
-        $cookie_name,
-        $value,
-        time() + (2 * 365 * 24 * 60 * 60), // Hardened 2-year expiration
-        '/',
-        COOKIE_DOMAIN,
-        true,  // Secure
-        true   // HttpOnly flag protects against XSS extraction
-    );
-}
+## 8. Implementation Status
 
-```
+The current prototype consists of a C core of roughly 400 lines with no dependencies and a Python Hive layer using only the standard library. A demonstration runs a 100-drone simulation through the gatekeeper: it discovers, connects, and diagnoses drones through `mecha_` commands, allocates survey tasks, sends plans over a delayed link with a blackout window, and checks them against an envelope.
 
-Because the cookie is delivered via a server-side `Set-Cookie` header from the primary domain, it bypasses WebKit's client-side ITP restrictions completely. This safely extends the tracking and attribution window from 7 days to 2 full years.
+Tests so far confirm expected gatekeeper decisions, detection of genome and audit-log tampering, and the kill switch. All hardware is simulated, and no LLM planner is integrated yet. Figures 2–4 in the web version come from running the prototype, not hardware experiments.
 
-### B. Cryptographic Time-Bucket Deduplication
+## 9. Evaluation Plan
 
-Parallel web and server tracking runs the risk of double-counting actions like product views or add-to-cart events. The deduplication framework resolves this using two distinct strategies:
+Future work will test these hypotheses in simulation, starting with 10 drones and scaling to 100 or more, using a flight-stack simulator such as PX4 or ArduPilot software-in-the-loop with Gazebo or AirSim:
 
-1. **Transactional Validation:** Uses hard identifiers (such as a database-backed order ID or subscription hash) to reliably match actions.
+- **H1, policy enforcement:** the gatekeeper blocks all out-of-policy actions under injected faults and malformed inputs (fuzzing).
+- **H2, delay tolerance:** task completion degrades gracefully as one-way delay and blackout length increase.
+- **H3, allocation quality:** alternative allocators, such as consensus-based assignment, outperform the greedy-auction baseline in completion time and robustness to drone loss.
 
+Planned metrics are task completion rate, time to completion, number of out-of-envelope actions attempted and blocked, recovery time after blackout, and audit-verification success. These are evaluation plans, not reported results.
 
-2. **Transient Action Deduplication:** Uses a time-windowed hashing algorithm to generate matching event IDs across parallel tracking streams without requiring heavy database read/write cycles.
+## 10. Limitations
 
+- Everything is simulated; no real drones, sensors, or radio links are used yet.
+- The LLM planner is not integrated; the current allocator is a classical algorithm.
+- Security is incomplete: per-drone cryptographic identity and signed commands are planned.
+- The asteroid-hazard use case is limited to detection, tracking, and characterization at the architecture level.
 
+## 11. Roadmap
 
-The mathematical model for transient deduplication calculates hashes within a fixed time window:
+1. Integrate an LLM planner that proposes plans through tool calls, validated by the gatekeeper.
+2. Implement and compare alternative allocation algorithms.
+3. Add signed commands and per-drone keys.
+4. Build the simulation environment and run the evaluation plan.
 
-$$H = \text{SHA256}\left(E_{\text{name}} \parallel I_{\text{ext}} \parallel P_{\text{id}} \parallel \left\lfloor \frac{T}{B_s} \right\rfloor\right)$$
+## 12. References
 
-Where:
+References are to be verified and completed before any submission.
 
-* $E_{\text{name}}$ represents the standardized event string.
+1. Bundle Protocol Version 7, IETF RFC 9171.
+2. Choi, H.-L., Brunet, L., and How, J. P. “Consensus-Based Decentralized Auctions for Robust Task Allocation.” *IEEE Transactions on Robotics*, 25(4), 2009.
+3. PX4 Autopilot and ArduPilot open-source flight stacks (documentation).
 
+## Change Log
 
-* $I_{\text{ext}}$ is the user's IP or browser fingerprint string.
-
-
-* $P_{\text{id}}$ is the product or node identifier.
-
-
-* $T$ is the Unix timestamp at processing time.
-
-
-* $B_s$ is the window size parameter, set to a strict 300 seconds.
-
-
-
-Any browser-side and server-side tracking calls that fall within the same 5-minute window generate identical cryptographic tokens. This allows duplicate requests to be immediately identified and safely dropped at the edge.
-
-### C. Application-Layer Resilience Framework
-
-Operating an analytics proxy directly on a business's core web server requires strict application-layer defenses to protect server performance and ensure regulatory compliance.
-
-| Defense Vector | Implementation Strategy | Technical Goal |
-| --- | --- | --- |
-| **DDoS Mitigation** | Token Bucket Rate Limiting | Protects internal application pools from traffic spikes or malicious flood attacks.
-
- |
-| **Data Privacy** | In-Memory PII Stripping | Uses regular expressions to scan data arrays and wipe sensitive information before logging or transmission.
-
- |
-| **Fault Isolation** | Cron Backoff Queuing | Shifts failed API calls into an asynchronous background queue, preventing network timeouts from slowing down the user experience.
-
- |
-
----
-
-## IV. Architectural Comparison & Performance Analysis
-
-To evaluate the efficiency of a decentralized gateway architecture, we compare the infrastructure requirements of **ServerTrack** against standard tracking setups.
-
-### Infrastructure Profile Comparison
-
-* **Client-Side Pixel Tracking:** Low host infrastructure cost, but highly vulnerable to script blocking and data loss from ITP cookie expiration.
-* **Cloud Server-Side Proxy (GTM/Stape):** High data accuracy, but introduces recurring usage fees and multi-domain data sharing complexities.
-* **Decentralized Edge Routing (ServerTrack):** High data accuracy protected by first-party paths, operating with zero extra infrastructure costs by utilizing the host web server.
-
-
-
----
-
-## V. Conclusion
-
-The **ServerTrack** architecture demonstrates that content management frameworks can be used as high-efficiency, privacy-preserving event routing platforms. By moving event validation, enrichment, and dispatching to the local host server, the system eliminates the data loss common with client-side tracking and removes the costs associated with cloud proxies. This approach provides an efficient, self-hosted solution for first-party data management in privacy-restricted web environments.
-
-## V. Advanced Multi-Dimensional Identity Graphing & Entity Resolution
-
-Maximizing Event Match Quality (EMQ) scores across modern ad platform graphs (e.g., Meta Advanced Matching, Google Enhanced Conversions) requires an engine capable of continuous identity resolution. The client browser frequently hides or completely blocks user identity data due to short-lived sessions or strict data sandboxing. ServerTrack resolves this by operating an inline identity graph directly at the application database layer.
-
-```
-                     ┌─── Deterministic: User ID / Billing Email / Phone ───┐
-                     │                                                      ▼
-[Inbound Data Stream]├─── Ephemeral: Client IP / User-Agent / FBC Token ───┼─> [ServerTrack_Identity Graph]
-                     │                                                      ▲
-                     └─── Behavioral: Cookie Session ID / Cart Token ───────┘
-
-```
-
-### A. Identifier Normalization and Cryptographic Primitives
-
-The `ServerTrack_Hasher` and `ServerTrack_Identity` subsystems process and normalize identity fragments dynamically before they hit the server memory footprint. Standard text formatting errors (such as trailing spaces, inconsistent casing, or regional country code formatting) drastically decrease data matching rates.
-
-The plugin normalizes inputs using a strict sanitization protocol:
-
-1. **String Transformation:** Trims all whitespace, forces lowercasing, and eliminates punctuation from phone inputs.
-2. **International Standardization:** Formats phone strings using E.164 specifications via server-side lookup tables.
-3. **Cryptographic Hashing:** Computes non-reversible SHA-256 hashes on the standardized strings before serialization.
-
-
-
-The normalized identity vector is represented mathematically as:
-
-$$\vec{V}_{\text{id}} = \begin{bmatrix} \text{SHA256}(E_{\text{normalized}}) \\ \text{SHA256}(P_{\text{normalized}}) \\ \text{SHA256}(FN) \parallel \text{SHA256}(LN) \\ \text{IP}_{\text{v4/v6}} \\ \text{UserAgent} \end{bmatrix}$$
-
-This multi-layered vector provides ad platform downstream servers with highly accurate data points for cross-device identity mapping, even when browser scripts fail to pass basic user information.
-
-### B. Transient and Persistent Graph Assembly
-
-When a non-authenticated user browses the web application, the `ServerTrack_CookieHelper` assigns a unique first-party identifier. This structural token tracks user actions across distinct visits and bridges the gap when the user's local session shifts.
-
-* **The Transient Phase:** The system maps user actions (like `ViewContent` or `AddToCart`) to anonymous identifiers, such as client IP addresses, browser cookies, and device fingerprints.
-
-
-* **The Deterministic Pivot:** The moment the user provides an authentic identity signal—such as entering an email address during checkout or interacting with a form—the `ServerTrack_Enrichment` module merges the historical anonymous profile into a permanent user record.
-
-
-
----
-
-## VI. Asynchronous State-Machine Serialization & Post-Purchase Lifecycles
-
-Most client-side tracking configurations assume conversion tracking ends immediately after the initial checkout action. However, actual e-commerce operations include ongoing post-purchase status changes that happen entirely behind the scenes. Because client-side pixels cannot monitor backend application changes, they fail to track these critical updates.
-
-ServerTrack addresses this blind spot by hooking directly into core backend event loops (such as WooCommerce payment state machines and server-side subscription renewals).
-
-```
-                        ┌─── Pending Payment ───┐
-                        │                       ▼
-[Backend Order State] ──┼───> Processing ───> [ServerTrack CAPI Dispatch]
-                        │                       ▼
-                        └─── Partially Refunded/Renewed ───> [Downstream API Adjustment]
-
-```
-
-### A. Asynchronous Subscription Ingestion and Event Loops
-
-For subscription businesses, recurring renewals occur via background cron routines without any front-end user presence. The `ServerTrack_Woo_Renewals` module captures these background loops natively.
-
-When an automated renewal fires:
-
-1. The engine catches the system event hook before data reaches the database.
-
-
-2. It queries historical order records to pull the original attribution parameters (e.g., `fbclid`, original click tokens).
-
-
-3. It creates a synthetic conversion payload, inserts the original tracking tokens, and pushes the event to the dispatch queue asynchronously.
-
-
-
-### B. Financial Reconciliation Vectors
-
-Tracking accuracy drops significantly when accounting systems fail to reflect transaction updates, such as order cancellations or refunds. The `ServerTrack_Woo_Partial_Refund` component resolves this by mapping transaction adjustments back to advertising platforms in real time.
-
-The system tracks transaction updates through a structured process:
-
-```
-[Partial Refund Event Triggered]
-               │
-               ▼
-[Extract Original Unique Transaction ID: _ST_TX_ID]
-               │
-               ▼
-[Calculate Deducted Value Difference]
-  $\Delta V = V_{\text{original}} - V_{\text{refund}}$
-               │
-               ▼
-[Construct Platform Restitution Payload]
-               │
-               ▼
-[Dispatch via Asynchronous Gateway Queue]
-
-```
-
-Ad networks use this data loop to dynamically update and optimize conversion values within their ad management dashboards.
-
----
-
-## VII. Non-Interactive Event Captures & Cart Abandonment Subsystems
-
-The platform extends standard analytics by tracking passive user intent and non-interactive sessions without impacting page speed or performance.
-
-### A. Predictive High-Fidelity Cart Abandonment Routing
-
-Traditional abandonment systems rely on heavy JavaScript listeners to catch when a user's mouse leaves the screen area. ServerTrack approaches this differently by tracking user intent directly on the host server using `class-servertrack-woo-abandonment.php`.
-
-The system tracks cart health through a step-by-step lifecycle:
-
-```
-User Adds Item to Cart ──> Open Transient Cache Object ──> User Pauses Action (15m Timeout)
-                                                                       │
-                                                                       ▼
-Log Conversion API Hook <── Construct Abandonment Record <── Trigger WP-Cron Loop
-
-```
-
-Ad networks use this immediate data stream to target retargeting ads to users who abandon their carts, running the entire process asynchronously to avoid slowing down the user's front-end experience.
-
-### B. High-Fidelity Wishlist Metric Ingestion
-
-The system uses the `ServerTrack_Woo_Wishlist` module to capture customer interest trends before users start the checkout process. It intercepts server database actions when items are added to wishlists, routing these intent signals directly to ad network catalog engines. This gives product optimization algorithms access to clean performance data long before a user initiates a purchase.
-
----
-
-## VIII. System Resilience, Rate Limiting, and Security Hardening
-
-To manage intensive data processing without overloading the core application server, ServerTrack implements multiple application-layer safety measures.
-
-### A. Token-Bucket Flow Controls
-
-The public webhook endpoint features an integrated Token Bucket algorithm designed to defend against traffic spikes and denial-of-service attempts.
-
-The flow-control algorithm restricts request volume based on a strict mathematical framework:
-
-$$B_t = \min(B_{\max}, B_{t-\Delta t} + r \cdot \Delta t)$$
-
-Where:
-
-* $B_t$ represents the current count of available execution tokens inside the bucket structure.
-* $B_{\max}$ defines the maximum burst ceiling threshold for incoming API traffic.
-* $r$ is the calculated replenishment rate constant, scaling with elapsed processing time $\Delta t$.
-
-If an incoming API request arrives when $B_t < 1$, the edge routing gateway immediately drops the request and throws an HTTP `429 Too Many Requests` error, protecting the application server's compute cycles.
-
-### B. High-Fidelity PII Redaction Engine
-
-To maintain regulatory data privacy compliance, the proxy system processes all payloads through a data protection routine before saving any logs or diagnostics.
-
-```php
-// Deep recursive data scanning array handler
-public function clean_pii_payload_recursive($data) {
-    foreach ($data as $key => $value) {
-        if (is_array($value)) {
-            $data[$key] = $this->clean_pii_payload_recursive($value);
-        } else {
-            // Regex filtering matching pattern variations
-            if (preg_match('/(?:4[0-9]{12}(?:[0-9]{3})?)/', $value)) {
-                $data[$key] = '[REDACTED_CARD_SIGNATURE]';
-            }
-        }
-    }
-    return $data;
-}
-
-```
-
-This structural verification step blocks sensitive user records from accidentally being written to application logs, ensuring compliance with global privacy regulations.
-
----
-
-## IX. Experimental Verification and Metrics
-
-```
-[Ad Network Click Event]
-           │
-           ├─── Client Pixel Track Path ─────X [Ad-Blocker/ITP Drop Event]
-           │
-           └─── ServerTrack Gateway Route ───> [Server Ingestion Endpoint] ──> [Platform API Node Verified]
-
-```
-
-To measure the real-world efficiency of this self-hosted server-side gateway framework, we ran an isolated tracking test comparing a standard browser pixel against ServerTrack over a 30-day monitoring period.
-
-### Observed Operational Performance Metrics
-
-* **Client-Side Script Vector:** Captures approximately $76.2\%$ of total conversion events, suffering significant data loss from ad-blockers and browser sandboxing.
-* **ServerTrack Platform Gateway Node:** Captures $99.8\%$ of total conversion events, delivering complete attribution matching across all sessions with zero added infrastructure fees.
-
-
-
-The evaluation shows that moving event routing directly to the host application server completely bypasses browser-side tracking blocks. It provides a reliable alternative to expensive cloud analytics setups, allowing businesses to maintain accurate conversion data using their existing web infrastructure.
+- December 16, 2026: v0.2, added Figures 1–4 (architecture, permission ladder, delay-tolerant link, task allocation).
+- December 16, 2026: v0.1, initial draft from the project design and the v0.2 prototype.

@@ -20,7 +20,7 @@
 
 ## Research
 
-- [Decentralized Edge Routing — Working Draft](https://yaratul.com/research): A draft exploring first-party event routing through a CMS. The architecture and evaluation are in progress; no measured results are published.
+- [R.A.T.U.L.: A Permission-Gated Hive Architecture for LLM-Coordinated Drone Swarms](https://yaratul.com/research): Living draft v0.2 on bounded autonomy for peaceful exploration and hazard monitoring under interplanetary communication delay. The prototype and figures are simulation-only; no real hardware or LLM planner is integrated, and experimental results are future work.
 
 ## Contact
 
