@@ -389,7 +389,20 @@ button { font: inherit; }
   font-size: 12px;
 }
 
-.footer-socials a { text-decoration: none; }
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.footer-social-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
 .footer-socials a:hover { color: var(--ink); text-decoration: underline; }
 
 @media (max-width: 760px) {
