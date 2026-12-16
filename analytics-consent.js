@@ -13,7 +13,7 @@ banner.innerHTML = `
   <p class="analytics-consent-copy">Optional Google Analytics helps me understand how visitors use this site. It is not loaded unless you allow it. You can change your choice at any time.</p>
   <p class="analytics-consent-status" aria-live="polite"></p>
   <div class="analytics-consent-actions">
-    <button class="analytics-consent-allow" type="button">Allow analytics</button>
+    <button class="analytics-consent-allow" type="button">Allow Policies</button>
     <button class="analytics-consent-reject" type="button">Reject analytics</button>
   </div>
 `;
