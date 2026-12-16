@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="tFfBGvpHfmE4VrG6FOcu9YfHw10dLRAMme4nJs7y-UA">
+  <meta name="msvalidate.01" content="A6E21CCF64017A3745EBC644FAE9E6BA">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#e60026">
+  <title>Omni-Core: Restart Resilience in Sabatier Methanation | Yaser Ahmmed Ratul</title>
+  <meta name="description" content="An early concept review of thermal management and restart resilience for intermittent Sabatier methanation. No prototype, performance results, or validated design claims are presented.">
+  <meta name="author" content="Yaser Ahmmed Ratul">
+  <link rel="canonical" href="https://yaratul.com/omni-core-research">
+  <link rel="sitemap" type="application/xml" href="https://yaratul.com/sitemap.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yaratul.com/omni-core-research">
+  <meta property="og:title" content="Omni-Core: Restart Resilience in Sabatier Methanation">
+  <meta property="og:description" content="A clearly scoped concept note on restart resilience, thermal management, and evidence needed to evaluate an early reactor concept.">
+  <meta property="og:image" content="https://yaratul.com/media/yar.jpeg">
+  <meta property="article:author" content="Yaser Ahmmed Ratul">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Omni-Core: Restart Resilience in Sabatier Methanation">
+  <meta name="twitter:description" content="Early concept note; no prototype or verified performance claims.">
+  <link rel="stylesheet" href="/field-notes.css">
+  <link rel="stylesheet" href="/research.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://yaratul.com/omni-core-research#article",
+    "url": "https://yaratul.com/omni-core-research",
+    "headline": "Omni-Core: A Conceptual Research Note on Restart Resilience in Sabatier Methanation",
+    "description": "An early concept review of thermal management and restart resilience for intermittent Sabatier methanation. No prototype, performance results, or validated design claims are presented.",
+    "abstract": "This concept note examines whether catalyst activation and restart behavior in a proposed Sabatier methanation concept could be studied independently from the thermal inertia of its pressure boundary. It identifies research questions around intermittent hydrogen supply, heat management, catalyst durability, and supervisory control. It reports no experiments or verified performance outcomes; quantitative claims in the source notes require full citations and independent review.",
+    "creativeWorkStatus": "Draft",
+    "dateModified": "2026-12-16",
+    "author": {
+      "@type": "Person",
+      "@id": "https://yaratul.com/#person",
+      "name": "Yaser Ahmmed Ratul",
+      "url": "https://yaratul.com/"
+    },
+    "publisher": { "@id": "https://yaratul.com/#person" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://yaratul.com/omni-core-research"
+    },
+    "isPartOf": { "@id": "https://yaratul.com/#website" },
+    "keywords": [
+      "Sabatier methanation",
+      "Power-to-Methane",
+      "intermittent hydrogen",
+      "reactor restart resilience",
+      "thermal management",
+      "concept review"
+    ],
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="module" src="/field-notes.js"></script>
+  <script type="module" src="/analytics-consent.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header page-width">
+    <a class="wordmark" href="/" aria-label="Yaser Ahmmed Ratul home">Yaser Ahmmed Ratul</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a><a href="/experience">Experience</a><a href="/field-notes" aria-current="page">Research</a><a href="/projects">Projects</a><a href="/gallery">Gallery</a>
+    </nav>
+  </header>
+  <main id="main" class="page-width research-page">
+    <article>
+      <header class="research-hero">
+        <p class="research-eyebrow">Research / Concept note v0.1</p>
+        <h1>Omni-Core: A Conceptual Research Note on Restart Resilience in Sabatier Methanation</h1>
+        <div class="research-byline">
+          <span>By Yaser Ahmmed Ratul</span>
+          <span>Updated December 16, 2026</span>
+          <span>Early-stage concept review</span>
+        </div>
+      </header>
+
+      <aside class="research-notice" aria-label="Draft status and safety scope">
+        <strong>Concept note — not peer reviewed.</strong>
+        <p>This page summarizes an early idea, not an engineered reactor, validated model, or operating guide. It reports no experiments or verified performance results. Numerical targets from the source notes are omitted because their assumptions and references have not been independently checked.</p>
+      </aside>
+
+      <nav class="research-toc" aria-label="Paper sections">
+        <strong>In this note</strong>
+        <a href="#abstract">Abstract</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#concept">Concept under review</a>
+        <a href="#questions">Research questions</a>
+        <a href="#evidence">Evidence and accuracy</a>
+        <a href="#research-plan">Research plan</a>
+        <a href="#limitations">Limitations and safety</a>
+        <a href="#source-status">Source status</a>
+      </nav>
+
+      <div class="research-body">
+        <section id="abstract">
+          <h2>Abstract</h2>
+          <p>This concept note examines restart resilience for a proposed Sabatier methanation reactor concept called Omni-Core. The source notes focus on operation when hydrogen supply may vary, and raise a design question: could catalyst activation and restart behavior be managed without repeatedly heating the full reactor pressure boundary?</p>
+          <p>The notes explore differentiated catalyst zones, localized activation assistance, thermal management, and supervisory control as possible research directions. These are hypotheses only. No prototype, experiment, independently reproduced calculation, or validated performance result is presented here. The note sets out the evidence and safety reviews needed before the concept can support engineering conclusions.</p>
+        </section>
+
+        <section id="motivation">
+          <h2>1. Motivation and scope</h2>
+          <p>Sabatier methanation is a catalytic process that reacts carbon dioxide with hydrogen to produce methane and water. In a Power-to-Methane context, hydrogen may be generated using variable renewable electricity. Changes in feed availability can therefore raise questions about thermal cycling, catalyst condition, standby energy, and how a process returns to stable operation.</p>
+          <p>The working notes propose Omni-Core as a compact reactor concept and discuss ways to manage those questions. This publication narrows the claim: it is a research agenda for evaluating a concept, not evidence that the proposed geometry or operating approach is safe, efficient, or superior to established reactor designs.</p>
+        </section>
+
+        <section id="concept">
+          <h2>2. Concept under review</h2>
+          <p>The source document groups several possible interventions. For clarity, this note treats them as separate research hypotheses rather than a single proven design:</p>
+          <ul>
+            <li><strong>Spatially differentiated catalyst zones:</strong> investigate whether different catalyst functions across a reactor could balance activation, conversion, selectivity, and catalyst lifetime.</li>
+            <li><strong>Localized activation assistance:</strong> assess, at a high level, whether targeted electrical or plasma-assisted activation could change restart behavior without relying solely on the thermal mass of the vessel.</li>
+            <li><strong>Adaptive thermal management:</strong> study how heat removal during operation and heat retention during idle periods interact, including the trade-off between thermal coupling and standby losses.</li>
+            <li><strong>Supervisory control:</strong> explore whether feed-availability forecasts and process measurements could inform safe transitions between operating and idle states.</li>
+          </ul>
+          <p>These are candidate topics for analysis only. The source material does not demonstrate that they can be integrated, controlled, or operated together.</p>
+        </section>
+
+        <section id="questions">
+          <h2>3. Research questions</h2>
+          <ol>
+            <li>How do variable hydrogen-feed scenarios affect startup energy, thermal cycling, and catalyst durability in a clearly defined baseline process?</li>
+            <li>What thermal and control trade-offs arise when catalyst activation is considered separately from the pressure-boundary temperature?</li>
+            <li>How should conversion, selectivity, energy use, material life, and transient response be measured so alternatives can be compared on the same basis?</li>
+            <li>What process-safety, mechanical-integrity, electrical, and emissions reviews are required before any physical testing is considered?</li>
+          </ol>
+          <p>These questions are proposed for future work. They are not answered by the source notes or by this concept review.</p>
+        </section>
+
+        <section id="evidence">
+          <h2>4. Evidence and accuracy review</h2>
+          <p>The supplied notes include numerical performance targets, component dimensions, material and mass estimates, startup-time claims, and comparisons to published catalyst and control studies. The shared document does not provide complete bibliographic details or a consistent, independently reviewable calculation basis for those claims.</p>
+          <p>Accordingly, this page does not repeat those figures as facts, design specifications, or expected outcomes. In particular, claims about conversion, selectivity, energy demand, rapid restart, catalyst behavior, and comparisons with other reactor families need source-by-source verification and a reconciled set of assumptions before publication as evidence.</p>
+          <p>A central question also remains unresolved: improving heat transfer during operation may increase heat loss during standby, while isolating a catalyst region may complicate temperature control and mechanical design. Any proposed solution must assess these competing effects together rather than treating them as independent benefits.</p>
+        </section>
+
+        <section id="research-plan">
+          <h2>5. Proposed research plan</h2>
+          <ol>
+            <li><strong>Verify sources:</strong> assemble complete citations for each catalyst, plasma, control, and materials claim; distinguish peer-reviewed results from estimates and design assumptions.</li>
+            <li><strong>Define a baseline:</strong> specify the comparison process, feed scenarios, system boundaries, and metrics before comparing alternative concepts.</li>
+            <li><strong>Reproduce the analysis:</strong> use independently reviewed material and energy balances and suitable process models, with uncertainty and sensitivity reported.</li>
+            <li><strong>Review constraints:</strong> obtain qualified process, catalyst, thermal, mechanical, electrical, and safety review before deciding whether laboratory work is appropriate.</li>
+            <li><strong>Report negative as well as positive results:</strong> document limitations, unresolved risks, and cases where the concept does not improve on the baseline.</li>
+          </ol>
+          <p>This plan is a proposal for research, not a recommendation to construct or operate equipment.</p>
+        </section>
+
+        <section id="limitations">
+          <h2>6. Limitations and safety</h2>
+          <ul>
+            <li>The concept has not been peer reviewed, prototyped, or experimentally evaluated.</li>
+            <li>Calculations and literature comparisons in the supplied notes have not been independently reproduced.</li>
+            <li>No evidence is provided here for improved performance, reliability, emissions, catalyst life, or restart time.</li>
+            <li>The note contains no construction drawings, operating envelope, or instructions for handling pressurized or reactive gases.</li>
+          </ul>
+          <p>Any future physical research would require qualified chemical and process engineers, applicable pressure-equipment and electrical standards, formal hazard analysis, and independent safety review. This concept note is not a design package or a substitute for that work.</p>
+        </section>
+
+        <section id="source-status">
+          <h2>7. Source status</h2>
+          <p>Basis: author-provided, unpublished Omni-Core working notes covering concept iterations from 2025–2026. The shared version contains incomplete references for some scientific and engineering comparisons. Those citations must be completed and checked before this work is treated as a literature review or used to support technical conclusions.</p>
+          <p><strong>Current status:</strong> early concept review. No external performance claims are asserted in this draft; no field or laboratory results are claimed.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer page-width">
+    <div class="footer-contact"><div class="section-label">Write to me</div><a href="mailto:owner@yaratul.com">owner@yaratul.com</a><a class="footer-whatsapp" href="https://wa.me/8801722081109?text=Hello%20Yaser%2C%20I%27d%20like%20to%20get%20in%20touch." target="_blank" rel="noopener noreferrer"><svg class="footer-whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 11.6a8.4 8.4 0 0 1-12.4 7.3L3 20l1.2-4.8a8.4 8.4 0 1 1 16.2-3.6Z"></path><path d="M9.1 8.4c.3 2.8 2.7 5.2 5.5 5.5l.8-1 2 .9-.3 1.8c-.1.4-.4.7-.9.7-4.2-.3-7.5-3.6-7.8-7.8 0-.5.3-.8.7-.9l1.8-.3.9 2-.9 1.1"></path></svg><span>Chat on WhatsApp</span></a></div>
+    <div class="footer-socials">
+      <a href="https://github.com/yaratul" rel="me noopener noreferrer"><img class="footer-social-icon" src="/icons/skills/github.svg" alt="" aria-hidden="true"><span>GitHub: yaratul</span></a>
+      <a href="https://www.linkedin.com/in/yaratul2004/" rel="me noopener noreferrer"><svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg><span>LinkedIn: yaratul2004</span></a>
+      <a href="https://www.trustpilot.com/review/yaratul.com" target="_blank" rel="noopener noreferrer"><svg class="footer-social-icon trustpilot-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.5 2.93 5.94 6.56.95-4.75 4.63 1.12 6.54L12 17.47l-5.86 3.09 1.12-6.54-4.75-4.63 6.56-.95L12 2.5z"></path></svg><span>Trustpilot</span></a>
+    </div>
+  </footer>
+</body>
+</html>

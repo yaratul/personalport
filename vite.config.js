@@ -10,6 +10,7 @@ export default defineConfig({
         projects: resolve(__dirname, 'projects.html'),
         fieldNotes: resolve(__dirname, 'field-notes.html'),
         research: resolve(__dirname, 'research.html'),
+        omniCoreResearch: resolve(__dirname, 'omni-core-research.html'),
         wordpressDevelopment: resolve(__dirname, 'wordpress-development.html'),
         conversionApi: resolve(__dirname, 'conversion-api-setup.html'),
         gallery: resolve(__dirname, 'gallery.html')

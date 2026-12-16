@@ -519,6 +519,39 @@ button { font: inherit; }
   text-decoration: none;
 }
 
+.footer-contact .footer-whatsapp {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  border: 1px solid var(--green-dark);
+  padding: 9px 13px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.footer-contact .footer-whatsapp:hover {
+  transform: translateY(-2px);
+  background: var(--green-dark);
+}
+
+.footer-whatsapp-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
 .footer-socials {
   display: flex;
   flex-wrap: wrap;
