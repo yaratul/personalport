@@ -20,7 +20,7 @@
 
 ## Research
 
-- [R.A.T.U.L.: A Permission-Gated Hive Architecture for LLM-Coordinated Drone Swarms](https://yaratul.com/research): Living draft v0.2 on bounded autonomy for peaceful exploration and hazard monitoring under interplanetary communication delay. The prototype and figures are simulation-only; no real hardware or LLM planner is integrated, and experimental results are future work.
+- [R.A.T.U.L.: Civilian Emergency Response Drone Coordination](https://yaratul.com/research): Living draft v0.3 on permission-gated drone coordination for civilian emergency response in border regions and metropolitan areas. Simulation-only; no field results are claimed. Military, policing, border-enforcement, and person-tracking uses are out of scope.
 
 ## Contact
 

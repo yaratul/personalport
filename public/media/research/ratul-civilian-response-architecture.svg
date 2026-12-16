@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Conceptual civilian emergency-response workflow</title>
+  <desc id="description">An authorized coordinator defines an incident, a planning assistant proposes bounded tasks, and a deterministic gatekeeper applies human approval and operating limits before simulated civilian response resources are assigned. Military, enforcement, and person-tracking uses are excluded.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #0a0a0a; }
+      .eyebrow { font: 700 16px monospace; letter-spacing: 2px; fill: #e60026; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 15px; fill: #444; }
+      .panel { fill: #fff; stroke: #0a0a0a; stroke-width: 3; }
+      .safe { fill: #fff; stroke: #e60026; stroke-width: 4; }
+      .arrow { fill: none; stroke: #0a0a0a; stroke-width: 4; }
+      .red { fill: #e60026; }
+      .white { fill: #fff; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0L12 6L0 12z" fill="#0a0a0a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="#f2efe5"/>
+  <text x="54" y="54" class="eyebrow">R.A.T.U.L. / CIVILIAN SAFETY CONCEPT</text>
+  <text x="54" y="91" class="heading">Border-region and metropolitan emergency response</text>
+
+  <rect x="54" y="140" width="238" height="224" rx="8" class="panel"/>
+  <rect x="54" y="140" width="238" height="12" class="red"/>
+  <text x="76" y="193" class="heading">1. Coordinator</text>
+  <text x="76" y="232" class="body">
+    <tspan x="76" dy="0">Authorized civilian</tspan>
+    <tspan x="76" dy="26">response lead defines</tspan>
+    <tspan x="76" dy="26">incident scope and</tspan>
+    <tspan x="76" dy="26">approves tasks.</tspan>
+  </text>
+
+  <path d="M300 252H342" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="356" y="140" width="238" height="224" rx="8" class="panel"/>
+  <rect x="356" y="140" width="238" height="12" class="red"/>
+  <text x="378" y="193" class="heading">2. Planner</text>
+  <text x="378" y="232" class="body">
+    <tspan x="378" dy="0">Proposes bounded tasks</tspan>
+    <tspan x="378" dy="26">from minimized, approved</tspan>
+    <tspan x="378" dy="26">incident information.</tspan>
+  </text>
+  <text x="378" y="333" class="small">Not a pilot or decision-maker</text>
+
+  <path d="M602 252H644" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="658" y="140" width="238" height="224" rx="8" class="safe"/>
+  <rect x="658" y="140" width="238" height="12" class="red"/>
+  <text x="680" y="193" class="heading">3. Gatekeeper</text>
+  <text x="680" y="232" class="body">
+    <tspan x="680" dy="0">Checks permissions,</tspan>
+    <tspan x="680" dy="26">operating limits, human</tspan>
+    <tspan x="680" dy="26">approval, and audit log.</tspan>
+  </text>
+  <text x="680" y="333" class="small">Conceptual safeguards; not all implemented</text>
+
+  <path d="M904 252H946" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="960" y="140" width="186" height="224" rx="8" class="panel"/>
+  <rect x="960" y="140" width="186" height="12" class="red"/>
+  <text x="982" y="193" class="heading">4. Resources</text>
+  <text x="982" y="232" class="body">
+    <tspan x="982" dy="0">Aerial assessment</tspan>
+    <tspan x="982" dy="26">Rescue logistics</tspan>
+    <tspan x="982" dy="26">Communications relay</tspan>
+    <tspan x="982" dy="26">Infrastructure checks</tspan>
+  </text>
+
+  <rect x="54" y="414" width="1092" height="106" rx="8" class="red"/>
+  <text x="600" y="457" text-anchor="middle" class="heading white">CIVILIAN EMERGENCY RESPONSE ONLY</text>
+  <text x="600" y="490" text-anchor="middle" class="body white">No military tasking • no enforcement • no identifying or tracking people</text>
+  <text x="54" y="562" class="small">Conceptual illustration only — simulation prototype; no field deployment or performance results.</text>
+</svg>
