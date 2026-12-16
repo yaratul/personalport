@@ -2332,62 +2332,7 @@ body.cursor-active .custom-cursor-ring {
   box-shadow: 2px 2px 0px var(--bg-red);
 }
 
-/* --- 19. COOKIE CONSENT BANNER --- */
-.cookie-banner {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  max-width: 420px;
-  background: #ffffff;
-  border: 2px solid var(--border-black);
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 6px 6px 0px var(--text-black);
-  z-index: 9990;
-  display: none;
-}
-.cookie-banner.show {
-  display: block;
-}
-.cookie-title {
-  font-family: var(--font-title);
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--text-red);
-  margin-bottom: 0.4rem;
-}
-.cookie-desc {
-  font-size: 0.84rem;
-  color: var(--text-black);
-  line-height: 1.5;
-  margin-bottom: 1rem;
-}
-.cookie-actions {
-  display: flex;
-  gap: 0.6rem;
-}
-.btn-cookie-accept {
-  background: var(--bg-red);
-  color: #ffffff;
-  padding: 0.45rem 1rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  border-radius: 9999px;
-  cursor: pointer;
-  border: 1px solid var(--bg-red);
-}
-.btn-cookie-decline {
-  background: transparent;
-  color: var(--text-black);
-  padding: 0.45rem 1rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  border-radius: 9999px;
-  cursor: pointer;
-  border: 1px solid var(--border-medium);
-}
-
-/* --- 20. SUBPAGES: GALLERY, RESEARCH, LAB, LANDING --- */
+/* --- 19. SUBPAGES: GALLERY, RESEARCH, LAB, LANDING --- */
 
 /* Gallery Specific Classes */
 .gallery-section {

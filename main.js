@@ -793,39 +793,7 @@ const initDhakaClock = () => {
 };
 
 // ==========================================================================
-// 10. GDPR / Privacy Cookie Banner
-// ==========================================================================
-const initCookieConsent = () => {
-  const banner = document.getElementById('cookie-banner');
-  const acceptBtn = document.getElementById('cookie-accept');
-  const declineBtn = document.getElementById('cookie-decline');
-
-  if (!banner) return;
-
-  const consent = localStorage.getItem('yar_cookie_consent');
-  if (!consent) {
-    setTimeout(() => { banner.classList.add('show'); }, 1500);
-  }
-
-  acceptBtn?.addEventListener('click', () => {
-    localStorage.setItem('yar_cookie_consent', 'granted');
-    banner.classList.remove('show');
-    if (typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', {
-        'analytics_storage': 'granted',
-        'ad_storage': 'granted'
-      });
-    }
-  });
-
-  declineBtn?.addEventListener('click', () => {
-    localStorage.setItem('yar_cookie_consent', 'denied');
-    banner.classList.remove('show');
-  });
-};
-
-// ==========================================================================
-// 11. Gallery Page Filter Logic (for /gallery)
+// 10. Gallery Page Filter Logic (for /gallery)
 // ==========================================================================
 export const initGallery = () => {
   const filterPills = document.querySelectorAll('.gallery-filter-pill');
@@ -1055,7 +1023,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHiringCards();
   initLightbox();
   initDhakaClock();
-  initCookieConsent();
   initGallery();
   initContactForm();
 });
