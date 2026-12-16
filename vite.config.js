@@ -6,6 +6,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        experience: resolve(__dirname, 'experience.html'),
+        projects: resolve(__dirname, 'projects.html'),
+        fieldNotes: resolve(__dirname, 'field-notes.html'),
         research: resolve(__dirname, 'research.html'),
         wordpressDevelopment: resolve(__dirname, 'wordpress-development.html'),
         conversionApi: resolve(__dirname, 'conversion-api-setup.html'),

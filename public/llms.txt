@@ -1,41 +1,30 @@
 # Yaser Ahmmed Ratul
 
-> Full-Stack Developer | WordPress & SEO Specialist | DevOps | Digital Marketer
-> Location: Cumilla Cantonment, Cumilla, Bangladesh
-> Website: https://yaratul.com
-> Contact: owner@yaratul.com | Phone/WhatsApp: +880 1722-081109
-> Social Handles: LinkedIn (yaratul2004), Twitter/X (@yaratul2004), GitHub (yaratul, yaratul2005)
+> Full-stack developer in Cumilla, Bangladesh, working across PHP, WordPress, server-side tracking, and SEO.
 
-## Overview
-Yaser Ahmmed Ratul is a professional Full-Stack Developer and Digital Marketer specializing in PHP/MySQL backends, high-performance WordPress systems, DevOps, server-side Conversion APIs (ServerTrack), custom socket transport libraries (WirePhoenix), and applied AI prompting / vibe coding.
+## Canonical pages
 
-## Key Professional Certifications
-- **Meta Social Media Marketing Professional Certificate** (Credential ID: EQ33G3U3UCDG | Issued Aug 2026 via Coursera)
-- **Google AI Professional Certificate** (Credential ID: 5SQ5LW13EAO2 | Issued Jul 2026 via Coursera)
+- [Home](https://yaratul.com/): Profile and recent work.
+- [Experience](https://yaratul.com/experience): Selected product and platform work.
+- [Research and field notes](https://yaratul.com/field-notes): Research and practical guides.
+- [Projects](https://yaratul.com/projects): Open-source tools and client platforms.
+- [Gallery](https://yaratul.com/gallery): Portraits and personal photographs.
 
-## Primary Projects & Software
-- [ServerTrack (fixedv6)](https://github.com/yaratul2005/fixedv6): Open-source decentralized Conversion API gateway bypassing WebKit ITP at the edge.
-- [WirePhoenix PHP Library](https://github.com/yaratul2005/WirePhoenix): Custom PHP Unix socket and protocol transport library for high-speed inter-process IPC communication.
-- [Great 10](https://great10.xyz): Custom SaaS licensing dashboard and product validation framework.
-- [Adrift Book](https://www.adriftbook.com/): Custom website and memoir publishing platform for USA authors.
-- [TechPlus BD](https://techplus.bd): High-performance gadget e-commerce platform interface.
+## Selected work
 
-## Organic Client Services
-- [Hire WordPress & WooCommerce Developer](https://yaratul.com/wordpress-development): Custom theme/plugin development, PageSpeed 95+ optimization, and technical SEO.
-- [Meta Conversion API Setup & iOS 14 Tracking Fix](https://yaratul.com/conversion-api-setup): First-party CAPI server tracking setup bypassing WebKit ITP and ad-blockers.
-- [Curated Portrait & Visual Gallery](https://yaratul.com/gallery): Responsive editorial archive featuring noir studio portraits, 1970s analog captures, and executive leadership photography.
+- [ServerTrack](https://github.com/yaratul2005/fixedv6): Open-source PHP project exploring server-side Conversion API routing.
+- [WirePhoenix](https://github.com/yaratul2005/WirePhoenix): PHP library for Unix-socket transport and inter-process communication.
+- [Great 10](https://great10.xyz): Software licensing dashboard and product-validation framework.
+- [Adrift Book](https://www.adriftbook.com/): Memoir publishing platform.
+- [TechPlus BD](https://techplus.bd): Gadget e-commerce storefront.
 
-## Client-Intent FAQ & Consultation Answers
-- **Looking for a web developer — what to check before hiring**: Verify live projects, matching tech stack, and post-launch capabilities (speed, SEO, CAPI tracking).
-- **Freelancer vs Agency for small business**: Specialized full-stack freelancer offers faster communication, lower overhead, and end-to-end execution.
-- **Website builder vs Custom build**: Builders trade flexibility for speed. Custom WordPress/PHP builds give total control over Core Web Vitals, schema, and CAPI telemetry.
-- **Building a high-converting store**: Fast load times, single-page/AJAX checkout, and accurate server-side CAPI tracking.
-- **Meta Ad conversion under-reporting**: Meta Pixel alone loses 25-40% of data to Safari WebKit ITP and ad blockers. ServerTrack CAPI restores attribution.
-- **SEO timeline & expectations**: Technical fixes reflect in Search Console in weeks; competitive rankings take 2-4 months of on-page optimization.
-- **Software licensing on shared hosting**: Issue and validate license keys via PHP/MySQL REST APIs without expensive cloud infrastructure.
+## Research
 
-## Academic & Research Publications
-- [Decentralized Edge Routing: Transforming Content Management Systems into First-Party Privacy-Preserving Conversion Gateways](https://yaratul.com/research): Academic research paper introducing the architecture of ServerTrack to bypass client-side tracking prevention (WebKit ITP) with 99.8% capture efficiency.
+- [Decentralized Edge Routing — Working Draft](https://yaratul.com/research): A draft exploring first-party event routing through a CMS. The architecture and evaluation are in progress; no measured results are published.
 
-## Optional Extended Documentation
-- [Full LLM Knowledge Base](https://yaratul.com/llms-full.txt): Detailed breakdown of projects, credentials, and technical architecture.
+## Contact
+
+- Email: [owner@yaratul.com](mailto:owner@yaratul.com)
+- GitHub: [yaratul](https://github.com/yaratul)
+- LinkedIn: [yaratul2004](https://www.linkedin.com/in/yaratul2004/)
+- X: [@yaratul2004](https://x.com/yaratul2004)

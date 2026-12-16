@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Decentralized Edge Routing: Transforming CMS into Privacy Conversion Gateways | Yaser Ahmmed Ratul</title>
+  <title>Decentralized Edge Routing — Working Draft | Yaser Ahmmed Ratul</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Read the full research paper by Yaser Ahmmed Ratul on Decentralized Edge Routing: Converting CMS like WordPress and WooCommerce into first-party privacy conversion gateways (ServerTrack / fixedv6) with zero infra cost.">
-  <meta name="keywords" content="Yaser Ahmmed Ratul, ServerTrack, fixedv6, Decentralized Edge Routing, Privacy Tracking, Conversion API, CAPI, WordPress CAPI, ITP Cookie Bypass, Technical SEO">
+  <meta name="description" content="A working draft by Yaser Ahmmed Ratul exploring first-party event routing through a CMS. The architecture and evaluation are still in progress; no measured results are published.">
   <meta name="author" content="Yaser Ahmmed Ratul">
   <meta name="google-site-verification" content="tFfBGvpHfmE4VrG6FOcu9YfHw10dLRAMme4nJs7y-UA" />
   <meta name="msvalidate.01" content="A6E21CCF64017A3745EBC644FAE9E6BA" />
@@ -40,29 +39,29 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yaratul.com/research">
-  <meta property="og:title" content="Decentralized Edge Routing: Privacy Conversion Gateways | Yaser Ahmmed Ratul">
-  <meta property="og:description" content="Academic research paper presenting ServerTrack (fixedv6) - an open-source decentralized conversion tracking gateway bypassing WebKit ITP at the edge.">
+  <meta property="og:title" content="Decentralized Edge Routing — Working Draft | Yaser Ahmmed Ratul">
+  <meta property="og:description" content="A working draft exploring first-party event routing through a CMS. The research and evaluation are in progress.">
   <meta property="og:image" content="https://yaratul.com/media/yar.jpeg">
-  <meta property="article:published_time" content="2026-05-25">
   <meta property="article:author" content="Yaser Ahmmed Ratul">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://yaratul.com/research">
-  <meta name="twitter:title" content="Decentralized Edge Routing: Privacy Conversion Gateways | Yaser Ahmmed Ratul">
-  <meta name="twitter:description" content="Academic research paper presenting ServerTrack (fixedv6) - an open-source decentralized conversion tracking gateway bypassing WebKit ITP at the edge.">
+  <meta name="twitter:title" content="Decentralized Edge Routing — Working Draft | Yaser Ahmmed Ratul">
+  <meta name="twitter:description" content="A working draft exploring first-party event routing through a CMS. The research and evaluation are in progress.">
   <meta name="twitter:image" content="https://yaratul.com/media/yar.jpeg">
   <meta name="twitter:site" content="@yaratul2004">
   <meta name="twitter:creator" content="@yaratul2004">
 
-  <!-- Schema.org ScholarlyArticle JSON-LD -->
+  <!-- Schema.org draft article -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ScholarlyArticle",
+      "@type": "Article",
       "@id": "https://yaratul.com/research/#article",
       "headline": "Decentralized Edge Routing: Transforming Content Management Systems into First-Party Privacy-Preserving Conversion Gateways",
-      "description": "This paper introduces the architecture of ServerTrack (referenced as yaratul2005/fixedv6), an open-source, decentralized tracking framework. It converts a self-hosted CMS utilizing WordPress and WooCommerce into a first-party Conversion API (CAPI) data gateway bypassing ITP at the edge.",
+      "description": "A working draft exploring a proposed architecture for first-party event routing through a self-hosted CMS. The architecture and evaluation are still in progress; no measured results are published.",
+      "creativeWorkStatus": "Draft",
       "image": "https://yaratul.com/media/yar.jpeg",
       "author": {
         "@type": "Person",
@@ -79,10 +78,8 @@
         "@type": "Person",
         "@id": "https://yaratul.com/#person"
       },
-      "datePublished": "2026-05-25",
-      "dateModified": "2026-05-25",
       "mainEntityOfPage": "https://yaratul.com/research",
-      "abstract": "Modern digital advertising relies heavily on precise user attribution, currently threatened by client-side privacy frameworks. Apple's Intelligent Tracking Prevention (ITP) and ad-blocking software disrupt tracking by restricting cookie lifespans and blocking third-party scripts. ServerTrack bypasses these limitations by routing tracking parameter set-headers directly through the application's server-side request lifecycle. Over a 30-day experimental audit, browser-side tracking scripts failed to capture 23.8% of conversions, whereas the ServerTrack decentralized edge node achieved 99.8% capture efficiency with zero added server infrastructure cost."
+      "abstract": "This working draft explores a proposed event-routing architecture for content-management systems. It outlines design questions around event handling and first-party routing; implementation details and evaluation remain in progress, and no empirical results are reported."
     }
   </script>
 
@@ -156,7 +153,7 @@
         <ul class="nav-list">
           <div class="nav-active-pill" id="nav-active-pill"></div>
           <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/research" class="nav-link active">Research</a></li>
+          <li><a href="/field-notes" class="nav-link active">Research</a></li>
           <li><a href="/gallery" class="nav-link">Gallery</a></li>
           <li><a href="/#services" class="nav-link">Services</a></li>
           <li><a href="/#contact" class="nav-link">Contact</a></li>
@@ -197,7 +194,7 @@
         <!-- Hero header of paper -->
         <div class="research-hero">
           <div class="research-badge-wrapper">
-            <span class="research-badge"><span class="badge-dot"></span> Academic Publication</span>
+            <span class="research-badge"><span class="badge-dot"></span> Working draft · In progress</span>
           </div>
           <h1 class="research-title scramble-text" data-scramble="Decentralized Edge Routing">
             Decentralized Edge Routing: Transforming Content Management Systems into First-Party Privacy-Preserving Conversion Gateways
@@ -210,19 +207,23 @@
             <span class="separator">•</span>
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              May 2026
+              Research in progress
             </span>
             <span class="separator">•</span>
             <span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              12 Min Read
+              Draft
             </span>
           </div>
         </div>
 
+        <div role="note" style="border-left: 4px solid #facc15; padding: 1rem 1.25rem; margin-bottom: 1.5rem; background: rgba(250,204,21,0.12); color: var(--text-primary);">
+          <strong>Working draft.</strong> The architecture and evaluation are still being revised. No measured performance results are published on this page.
+        </div>
+
         <!-- Abstract Card -->
         <blockquote style="margin-bottom: 40px;">
-          <strong>Abstract:</strong> Modern digital advertising relies heavily on precise user attribution, which is currently threatened by client-side privacy frameworks. Apple's Intelligent Tracking Prevention (ITP) and modern ad-blocking software disrupt traditional tracking by restricting cookie lifespans and blocking third-party scripts. While cloud-hosted server-side tag management offers a workaround, it introduces significant recurring infrastructure costs and data ownership issues. This paper introduces the architecture of <strong>ServerTrack</strong> (referenced in configuration systems as <code>yaratul2005/fixedv6</code>), an open-source, decentralized tracking framework. It converts a self-hosted Content Management System (CMS) utilizing WordPress and WooCommerce into a first-party Conversion API (CAPI) data gateway. We examine its pipeline architecture, server-side HTTP state manipulation, cryptographic time-bucket deduplication, and application-layer defenses designed to preserve attribution fidelity with zero added infrastructure overhead.
+          <strong>Working abstract:</strong> This draft explores a proposed architecture for routing conversion events through a content-management system. It outlines design questions around event handling, first-party routing, and the evaluation needed to assess the approach. Implementation details and evaluation are still in progress; this draft does not report empirical results.
         </blockquote>
 
         <!-- Paper Body Content -->
@@ -299,37 +300,12 @@
 
           <h2>III. Technical Methodology & Core Subsystems</h2>
           
-          <h3>A. ITP Circumvention via HTTP State Management</h3>
+          <h3>A. First-Party Routing and Browser Privacy Constraints</h3>
           <p>
-            To bypass the client-side cookie limitations imposed by modern browsers, the system routes tracking parameter management through the application's server-side request lifecycle.
+            This draft examines whether site-side event handling can be useful when client-side scripts are restricted. First-party processing does not override user choice, browser privacy controls, applicable laws, or advertising-platform requirements.
           </p>
           <p>
-            When a user clicks an ad containing tracking parameters (such as <code>fbclid</code> or <code>gclid</code>), the plugin's core components detect these URL parameters during the initial HTTP request parsing phase. Instead of relying on JavaScript to store these identifiers, the helper subsystem modifies the HTTP response headers directly:
-          </p>
-
-          <!-- PHP Code Terminal Mockup -->
-          <div class="code-card" style="margin: 32px 0;">
-            <div class="code-card-header">
-              <div class="window-dot red"></div>
-              <div class="window-dot yellow"></div>
-              <div class="window-dot green"></div>
-              <span class="window-title">class-servertrack-cookie.php</span>
-            </div>
-            <pre class="code-card-content"><code><span class="code-keyword">public function</span> <span class="code-function">set_first_party_cookie</span>($cookie_name, $value) {
-    setcookie(
-        $cookie_name,
-        $value,
-        time() + (2 * 365 * 24 * 60 * 60), <span class="code-comment">// Hardened 2-year expiration</span>
-        '/',
-        COOKIE_DOMAIN,
-        <span class="code-keyword">true</span>,  <span class="code-comment">// Secure (HTTPS only)</span>
-        <span class="code-keyword">true</span>   <span class="code-comment">// HttpOnly protects against client-side XSS extraction</span>
-    );
-}</code></pre>
-          </div>
-
-          <p>
-            Because the cookie is delivered via a server-side <code>Set-Cookie</code> header from the primary domain, it bypasses WebKit's client-side ITP restrictions completely. This safely extends the tracking and attribution window from 7 days to 2 full years.
+            Any handling of advertising identifiers should be purpose-limited, consent-aware, and use retention periods that comply with relevant requirements. This draft does not claim that server-side cookies bypass browser protections or extend browser retention windows.
           </p>
 
           <h3>B. Cryptographic Time-Bucket Deduplication</h3>
@@ -614,45 +590,16 @@
 
           <hr />
 
-          <h2>VIII. Experimental Verification and Metrics</h2>
+          <h2>VIII. Evaluation Plan (In Progress)</h2>
           <p>
-            To measure the real-world efficiency of this self-hosted server-side gateway framework, we ran an isolated tracking test comparing a standard browser pixel against ServerTrack over a 30-day monitoring period.
-          </p>
-
-          <!-- Performance Chart -->
-          <div class="diagram-card">
-            <div class="diagram-title">Observed Ingestion Success Rates (30-Day Evaluation)</div>
-            <div style="display: flex; flex-direction: column; gap: 16px; margin: 20px 0;">
-              <div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600;">
-                  <span style="color: var(--text-muted);">Client-Side Browser Pixel (ITP / Ad-Block vulnerability)</span>
-                  <span style="color: #ef4444;">76.2% conversion capture</span>
-                </div>
-                <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 5px; overflow: hidden;">
-                  <div style="width: 76.2%; height: 100%; background: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);"></div>
-                </div>
-              </div>
-              <div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600;">
-                  <span style="color: var(--text-primary);">ServerTrack First-Party Gateway Node (Edge Attributions)</span>
-                  <span style="color: var(--accent-cyan);">99.8% conversion capture</span>
-                </div>
-                <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 5px; overflow: hidden;">
-                  <div style="width: 99.8%; height: 100%; background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan);"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p>
-            The evaluation shows that moving event routing directly to the host application server completely bypasses browser-side tracking blocks. It provides a reliable alternative to expensive cloud analytics setups, allowing businesses to maintain accurate conversion data using their existing web infrastructure.
+            A reproducible evaluation plan is being developed. A final version should describe the test environment, event definitions, sample size, comparison method, and limitations before reporting any measurements. No experiment results are reported in this draft.
           </p>
 
           <hr />
 
           <h2>IX. Conclusion</h2>
           <p>
-            The <strong>ServerTrack</strong> architecture demonstrates that content management frameworks can be used as high-efficiency, privacy-preserving event routing platforms. By moving event validation, enrichment, and dispatching to the local host server, the system eliminates the data loss common with client-side tracking and removes the costs associated with cloud proxies. This approach provides an efficient, self-hosted solution for first-party data management in privacy-restricted web environments.
+            This draft explores whether a content-management framework can support first-party event routing. Implementation, privacy review, and controlled evaluation are still needed before drawing conclusions about measurement accuracy, resilience, or cost.
           </p>
 
         </article>
@@ -676,7 +623,7 @@
           <p class="footer-copy">&copy; 2026 Yaser Ahmmed Ratul. All rights reserved.</p>
           <div class="footer-links">
             <a href="/" class="footer-link">Home</a>
-            <a href="/research" class="footer-link" style="color: var(--accent-cyan); font-weight: 700;">Research</a>
+            <a href="/field-notes" class="footer-link" style="color: var(--accent-cyan); font-weight: 700;">Research</a>
             <a href="/gallery" class="footer-link">Gallery</a>
             <a href="/#contact" class="footer-link">Contact</a>
           </div>

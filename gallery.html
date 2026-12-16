@@ -1,313 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visual Portrait Archive &amp; Gallery | Yaser Ahmmed Ratul</title>
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="Curated visual gallery & portrait archive of Yaser Ahmmed Ratul — featuring chiaroscuro monochrome studio captures, 1970s Kodachrome analog film portraits, and modern executive leadership presence.">
-  <meta name="keywords" content="Yaser Ahmmed Ratul, Portfolio Gallery, Portrait Archive, Chiaroscuro Noir, Vintage Film Aesthetic, Modern Executive Portrait, Developer Persona">
-  <meta name="author" content="Yaser Ahmmed Ratul">
-  <meta name="google-site-verification" content="tFfBGvpHfmE4VrG6FOcu9YfHw10dLRAMme4nJs7y-UA" />
-  <meta name="msvalidate.01" content="A6E21CCF64017A3745EBC644FAE9E6BA" />
-  
-  <!-- Sitemap & AI Base Meta -->
-  <link rel="sitemap" type="application/xml" href="https://yaratul.com/sitemap.xml">
-  <link rel="alternate" type="text/plain" href="https://yaratul.com/llms.txt" title="AI Profile Knowledge Graph">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Yaser Ahmmed Ratul</title>
+  <meta name="description" content="A small visual archive of portraits and personal photographs by Yaser Ahmmed Ratul.">
   <link rel="canonical" href="https://yaratul.com/gallery">
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Gallery | Yaser Ahmmed Ratul">
+  <meta property="og:description" content="Portraits and personal photographs, kept in one quiet archive.">
   <meta property="og:url" content="https://yaratul.com/gallery">
-  <meta property="og:title" content="Visual Portrait Archive &amp; Gallery | Yaser Ahmmed Ratul">
-  <meta property="og:description" content="Curated editorial portrait archive of Yaser Ahmmed Ratul across monochrome noir, retro analog film, and executive studio styles.">
-  <meta property="og:image" content="https://yaratul.com/gallery/YARATUL1.png">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://yaratul.com/gallery">
-  <meta name="twitter:title" content="Visual Portrait Archive &amp; Gallery | Yaser Ahmmed Ratul">
-  <meta name="twitter:description" content="Curated editorial portrait archive of Yaser Ahmmed Ratul across monochrome noir, retro analog film, and executive studio styles.">
-  <meta name="twitter:image" content="https://yaratul.com/gallery/YARATUL1.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-11%20at%201.56.07%20PM.jpeg" />
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6D3JZYC4LP"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', { 'analytics_storage': 'denied', 'ad_storage': 'denied' });
-    gtag('js', new Date());
-    gtag('config', 'G-6D3JZYC4LP');
-  </script>
-
-  <!-- Schema.org ImageGallery JSON-LD -->
+  <link rel="stylesheet" href="/field-notes.css">
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": "https://yaratul.com/gallery/#page",
-      "url": "https://yaratul.com/gallery",
-      "name": "Visual Portrait Archive & Gallery | Yaser Ahmmed Ratul",
-      "description": "Curated editorial portrait archive of Yaser Ahmmed Ratul.",
-      "author": {
-        "@type": "Person",
-        "@id": "https://yaratul.com/#person",
-        "name": "Yaser Ahmmed Ratul",
-        "url": "https://yaratul.com"
-      },
-      "hasPart": [
-        {
-          "@type": "ImageObject",
-          "name": "Chiaroscuro Noir Studio Portrait",
-          "contentUrl": "https://yaratul.com/gallery/YARATUL1.png",
-          "description": "High-contrast monochrome portrait capturing dramatic chiaroscuro shadows and textured turtleneck styling.",
-          "author": "Yaser Ahmmed Ratul"
-        },
-        {
-          "@type": "ImageObject",
-          "name": "1970s Academic Executive Analog Portrait",
-          "contentUrl": "https://yaratul.com/gallery/uu.png",
-          "description": "Warm Kodachrome film grain ambiance set in a classic archive library with vintage typewriter and analog desk ephemera.",
-          "author": "Yaser Ahmmed Ratul"
-        },
-        {
-          "@type": "ImageObject",
-          "name": "Corporate Executive Poise Portrait",
-          "contentUrl": "https://yaratul.com/gallery/yaratul.png",
-          "description": "Crisp contemporary studio portrait featuring sharp black tailored blazer and corporate leadership poise.",
-          "author": "Yaser Ahmmed Ratul"
-        },
-        {
-          "@type": "ImageObject",
-          "name": "Natural Daylight Developer Persona",
-          "contentUrl": "https://yaratul.com/media/yar.jpeg",
-          "description": "Authentic outdoor natural light portrait capturing the approachable personality behind the code.",
-          "author": "Yaser Ahmmed Ratul"
-        }
-      ]
-    }
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://yaratul.com/gallery#page",
+    "url": "https://yaratul.com/gallery",
+    "name": "Gallery | Yaser Ahmmed Ratul",
+    "description": "A small visual archive of portraits and personal photographs.",
+    "author": { "@id": "https://yaratul.com/#person" },
+    "isPartOf": { "@id": "https://yaratul.com/#website" }
+  }
   </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="/style.css">
-
-  <!-- TrustBox script -->
-  <script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-  <!-- End TrustBox script -->
+  <script type="module" src="/field-notes.js"></script>
 </head>
 <body>
-  <!-- Custom Dual-State Magnetic Cursor -->
-  <div class="custom-cursor-dot" id="cursor-dot"></div>
-  <div class="custom-cursor-ring" id="cursor-ring"></div>
-
-  <!-- Floating Navigation Capsule -->
-  <header class="header">
-    <div class="header-container">
-      <a href="/" class="logo" aria-label="Yaser Ahmmed Ratul Homepage">
-        <span>YAR</span><span class="logo-brand">.DEV</span>
-        <span class="logo-tag">GALLERY</span>
-      </a>
-      
-      <nav class="nav">
-        <ul class="nav-list">
-          <div class="nav-active-pill" id="nav-active-pill"></div>
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/research" class="nav-link">Research</a></li>
-          <li><a href="/gallery" class="nav-link active">Gallery</a></li>
-          <li><a href="/#services" class="nav-link">Services</a></li>
-          <li><a href="/#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-
-      <a href="/#contact" class="btn-header-cta">
-        <span>Initiate Project</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
-      </a>
-
-      <button class="mobile-toggle" aria-label="Toggle Navigation Menu">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-      </button>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header page-width">
+    <a class="wordmark" href="/" aria-label="Yaser Ahmmed Ratul home">Yaser Ahmmed Ratul</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="/">Home</a><a href="/experience">Experience</a><a href="/field-notes">Research</a><a href="/projects">Projects</a><a href="/gallery" aria-current="page">Gallery</a>
+    </nav>
   </header>
-
-  <!-- Lenis Momentum Smooth Scroll Shell -->
-  <div class="smooth-scroll-wrapper" id="smooth-wrapper">
-    <main id="smooth-content">
-
-      <!-- Gallery Hero Section -->
-      <section class="gallery-section section-white">
-        <div class="container" style="max-width: 1240px; margin: 0 auto;">
-          
-          <div class="section-heading-wrap" style="text-align: center; max-width: 820px; margin: 0 auto 3.5rem;">
-            <div class="section-eyebrow">
-              <span class="eyebrow-line"></span>
-              <span>Visual Archive &amp; Editorial Persona</span>
-              <span class="eyebrow-line"></span>
-            </div>
-            <h1 class="section-title">PORTRAIT &amp; VISUAL GALLERY.<br><span class="accent-red">TEXTURE, LIGHT &amp; IDENTITY.</span></h1>
-            <p class="section-subtitle" style="margin: 1.2rem auto 0;">
-              A curated visual exploration of identity and persona across distinct artistic lenses—spanning chiaroscuro monochrome studio captures, 1970s Kodachrome analog warmth, and contemporary executive presence.
-            </p>
-          </div>
-
-          <!-- Category Filter Bar -->
-          <div class="gallery-filter-bar">
-            <button class="gallery-filter-pill active" data-filter="all">All Portraits (4)</button>
-            <button class="gallery-filter-pill" data-filter="noir">Editorial Noir</button>
-            <button class="gallery-filter-pill" data-filter="vintage">1970s Vintage Analog</button>
-            <button class="gallery-filter-pill" data-filter="executive">Modern Executive</button>
-            <button class="gallery-filter-pill" data-filter="natural">Natural Light</button>
-          </div>
-
-          <!-- Gallery Grid -->
-          <div class="gallery-grid" id="gallery-grid">
-            
-            <!-- Card 1: Chiaroscuro Noir Studio -->
-            <div class="gallery-card" data-category="noir">
-              <div class="gallery-img-wrap">
-                <img src="/gallery/YARATUL1.png" alt="Chiaroscuro Noir Studio Portrait" loading="lazy">
-              </div>
-              <div class="gallery-card-info">
-                <div class="gallery-card-category">EDITORIAL NOIR · 2026</div>
-                <h3 class="gallery-card-title">Chiaroscuro Noir Studio</h3>
-                <p style="font-size: 0.92rem; color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
-                  High-contrast monochrome study balancing dramatic directional key lighting with deep sculpted shadow contours.
-                </p>
-              </div>
-            </div>
-
-            <!-- Card 2: 1970s Academic Executive -->
-            <div class="gallery-card" data-category="vintage">
-              <div class="gallery-img-wrap">
-                <img src="/gallery/uu.png" alt="1970s Academic Executive Portrait" loading="lazy">
-              </div>
-              <div class="gallery-card-info">
-                <div class="gallery-card-category">1970s VINTAGE ANALOG · ARCHIVE</div>
-                <h3 class="gallery-card-title">The 1970s Academic Executive</h3>
-                <p style="font-size: 0.92rem; color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
-                  Atmospheric Kodachrome film grain capture set in a classic archive library with vintage typewriter and scholarly focus.
-                </p>
-              </div>
-            </div>
-
-            <!-- Card 3: Corporate Executive Poise -->
-            <div class="gallery-card" data-category="executive">
-              <div class="gallery-img-wrap">
-                <img src="/gallery/yaratul.png" alt="Corporate Executive Poise Portrait" loading="lazy">
-              </div>
-              <div class="gallery-card-info">
-                <div class="gallery-card-category">MODERN EXECUTIVE · 2026</div>
-                <h3 class="gallery-card-title">Corporate Executive Poise</h3>
-                <p style="font-size: 0.92rem; color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
-                  Sleek, tailored contemporary executive portrait designed for high-impact professional leadership and credibility.
-                </p>
-              </div>
-            </div>
-
-            <!-- Card 4: Authentic Developer Persona -->
-            <div class="gallery-card" data-category="natural">
-              <div class="gallery-img-wrap">
-                <img src="/media/yar.jpeg" alt="Authentic Developer Persona Portrait" loading="lazy">
-              </div>
-              <div class="gallery-card-info">
-                <div class="gallery-card-category">NATURAL LIGHT · AMBIENT</div>
-                <h3 class="gallery-card-title">Authentic Developer Persona</h3>
-                <p style="font-size: 0.92rem; color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
-                  Warm natural daylight capture representing grounded authenticity and the person behind the code and research papers.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Bottom Collaboration Banner (Red Section) -->
-          <div class="section-red" style="border-radius: 20px; padding: 4rem 2rem; margin-top: 5rem; text-align: center; box-shadow: var(--shadow-tactile);">
-            <div class="section-eyebrow" style="color: #ffffff; justify-content: center;">
-              <span class="eyebrow-line" style="background-color: #ffffff;"></span>
-              <span>CREATIVE &amp; TECHNICAL COLLABORATION</span>
-              <span class="eyebrow-line" style="background-color: #ffffff;"></span>
-            </div>
-            <h2 style="font-family: var(--font-title); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: #ffffff; margin-bottom: 1rem;">
-              LOOKING TO BUILD SOMETHING EXTRAORDINARY?
-            </h2>
-            <p style="max-width: 620px; margin: 0 auto 2.5rem; color: rgba(255, 255, 255, 0.92); font-size: 1.1rem; line-height: 1.6;">
-              Whether you need high-converting digital branding, full-stack architecture, or custom edge telemetry systems, let's connect.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-              <a href="/#contact" class="btn btn-white">
-                <span>Start a Project</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
-              <a href="https://wa.me/8801722081109" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <div class="footer-container">
-          <div class="footer-top">
-            <div class="footer-logo">
-              YAR<span>.DEV</span>
-            </div>
-            <div class="footer-nav">
-              <a href="/" class="footer-link">Home</a>
-              <a href="/research" class="footer-link">Research</a>
-              <a href="/gallery" class="footer-link" style="color: var(--bg-red); font-weight: 700;">Gallery</a>
-              <a href="/#services" class="footer-link">Services</a>
-              <a href="/#contact" class="footer-link">Contact</a>
-            </div>
-          </div>
-
-          <!-- Responsive Trustpilot Standard Widget -->
-          <div class="footer-trustpilot">
-            <!-- TrustBox widget - Review Collector -->
-            <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="686954b4ca40503a05871ca2" data-style-height="52px" data-style-width="100%" data-token="5e61b260-78fb-45fa-8cd7-0b214f91644c">
-              <a href="https://www.trustpilot.com/review/yaratul.com" target="_blank" rel="noopener">Trustpilot</a>
-            </div>
-            <!-- End TrustBox widget -->
-          </div>
-
-          <div class="footer-bottom">
-            <div>
-              &copy; 2026 Yaser Ahmmed Ratul. All rights reserved.
-            </div>
-            <div>
-              Coordinates: 23.4795° N, 91.1278° E · Cumilla Cantonment, Bangladesh
-            </div>
-          </div>
-        </div>
-      </footer>
-
-    </main>
-  </div>
-
-  <!-- Fullscreen Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox-modal">
-    <button class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Close Lightbox">&times;</button>
-    <div class="lightbox-content">
-      <img id="lightbox-img" src="" alt="Fullscreen Portrait Preview">
-    </div>
-  </div>
-
-  <!-- JavaScript Bundle -->
-  <script type="module" src="/main.js"></script>
+  <main id="main" class="page-width">
+    <header class="page-intro">
+      <div class="eyebrow">Gallery</div>
+      <h1>A few <span class="highlight">frames.</span></h1>
+      <p>Portraits and personal captures, kept in one quiet archive.</p>
+    </header>
+    <section class="gallery-grid" aria-label="Portrait gallery">
+      <figure class="gallery-item">
+        <img src="/gallery/YARATUL1.png" alt="Studio portrait of Yaser Ahmmed Ratul" width="1200" height="1600" loading="lazy">
+        <figcaption>Studio portrait</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="/gallery/uu.png" alt="Portrait of Yaser Ahmmed Ratul" width="1200" height="1600" loading="lazy">
+        <figcaption>Portrait</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="/gallery/yaratul.png" alt="Portrait of Yaser Ahmmed Ratul" width="1200" height="1600" loading="lazy">
+        <figcaption>Portrait</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="/media/yar.jpeg" alt="Photograph of Yaser Ahmmed Ratul" width="1200" height="1600" loading="lazy">
+        <figcaption>Personal portrait</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="site-footer page-width">
+    <div class="footer-contact"><div class="section-label">Write to me</div><a href="mailto:owner@yaratul.com">owner@yaratul.com</a></div>
+    <div class="footer-socials"><a href="https://github.com/yaratul" rel="me noopener noreferrer">GitHub: yaratul</a><a href="https://www.linkedin.com/in/yaratul2004/" rel="me noopener noreferrer">LinkedIn: yaratul2004</a><a href="https://x.com/yaratul2004" rel="me noopener noreferrer">X: @yaratul2004</a></div>
+  </footer>
 </body>
 </html>
