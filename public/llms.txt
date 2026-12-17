@@ -21,7 +21,7 @@
 ## Research
 
 - [R.A.T.U.L.: Civilian Emergency Response Drone Coordination](https://yaratul.com/research): Living draft v0.3 on permission-gated drone coordination for civilian emergency response in border regions and metropolitan areas. Simulation-only; no field results are claimed. Military, policing, border-enforcement, and person-tracking uses are out of scope.
-- [Omni-Core: Restart Resilience in Sabatier Methanation](https://yaratul.com/omni-core-research): Concept note v0.3 with an ideal stoichiometric example derived from NIST Chemistry WebBook data, author-provided concept illustrations, and a proposed measurement framework. Not peer reviewed; no device performance results are claimed.
+- [Omni-Core: Restart Resilience in Sabatier Methanation](https://yaratul.com/omni-core-research): Concept note v0.4 with an ideal stoichiometric example derived from NIST Chemistry WebBook data, author-provided concept illustrations, a proposed measurement framework, and an author-reported professor comment whose identity and affiliation are unverified. Not peer reviewed; no device performance results are claimed.
 
 ## Contact
 
