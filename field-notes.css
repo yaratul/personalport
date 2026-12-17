@@ -531,6 +531,47 @@ button { font: inherit; }
   text-underline-offset: 4px;
 }
 
+.project-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.project-overview h2 {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.project-overview p {
+  margin: 0;
+  color: #45443d;
+}
+
+.project-showcase {
+  display: grid;
+  gap: 16px;
+}
+
+.project-book-mockup {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background: #e4ddca;
+}
+
+.project-trailer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
 .experience-list {
   border-top: 1px solid var(--rule);
   padding-bottom: 76px;
@@ -767,6 +808,7 @@ button { font: inherit; }
   .investment-close { align-items: flex-start; flex-direction: column; }
   .note-row, .experience-row { grid-template-columns: 1fr; gap: 8px; }
   .note-row .meta { padding-top: 0; }
+  .project-featured { grid-template-columns: minmax(0, 1fr); }
   .page-intro { padding: 68px 0 42px; }
   .education-grid { grid-template-columns: 1fr; }
   .education-section { padding-bottom: 76px; }

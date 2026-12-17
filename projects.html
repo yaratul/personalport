@@ -12,12 +12,14 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#e60026">
   <title>Projects | Yaser Ahmmed Ratul</title>
-  <meta name="description" content="Open-source tools and client platforms by Yaser Ahmmed Ratul, including ServerTrack, WirePhoenix, Great 10, Adrift Book, and TechPlus BD.">
+  <meta name="description" content="Explore Adrift, a book-publishing project for which Yaser Ahmmed Ratul developed the Wix website, created graphics, and produced a motion-video trailer.">
   <link rel="canonical" href="https://yaratul.com/projects">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Yaser Ahmmed Ratul">
-  <meta property="og:description" content="Open-source tools and client platforms, each with a short write-up.">
+  <meta property="og:description" content="Adrift: Wix website development, book mockup, graphics, and motion-video trailer by Yaser Ahmmed Ratul.">
   <meta property="og:url" content="https://yaratul.com/projects">
+  <meta property="og:image" content="https://yaratul.com/media/adrift_book_3d.webp">
+  <meta property="og:image:alt" content="3D mockup of the Adrift book">
   <link rel="stylesheet" href="/field-notes.css">
   <script type="application/ld+json">
   {
@@ -26,14 +28,27 @@
     "@id": "https://yaratul.com/projects#page",
     "url": "https://yaratul.com/projects",
     "name": "Projects | Yaser Ahmmed Ratul",
-    "description": "Open-source tools and client platforms built by Yaser Ahmmed Ratul.",
+    "description": "Adrift project: Wix website development, graphics, a 3D book mockup, and a motion-video trailer.",
     "author": { "@id": "https://yaratul.com/#person" },
     "isPartOf": { "@id": "https://yaratul.com/#website" },
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": [
-        { "@type": "SoftwareSourceCode", "position": 1, "name": "ServerTrack", "codeRepository": "https://github.com/yaratul2005/fixedv6", "programmingLanguage": "PHP", "author": { "@id": "https://yaratul.com/#person" } },
-        { "@type": "SoftwareSourceCode", "position": 2, "name": "WirePhoenix", "codeRepository": "https://github.com/yaratul2005/WirePhoenix", "programmingLanguage": "PHP", "author": { "@id": "https://yaratul.com/#person" } }
+        {
+          "@type": "CreativeWork",
+          "position": 1,
+          "name": "Adrift",
+          "description": "Wix website development, promotional graphics, a 3D book mockup, and a motion-video trailer.",
+          "url": "https://www.adriftbook.com/",
+          "image": "https://yaratul.com/media/adrift_book_3d.webp",
+          "video": {
+            "@type": "VideoObject",
+            "name": "Adrift book trailer",
+            "contentUrl": "https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4",
+            "thumbnailUrl": "https://yaratul.com/media/adrift_book_3d.webp"
+          },
+          "author": { "@id": "https://yaratul.com/#person" }
+        }
       ]
     }
   }
@@ -54,38 +69,23 @@
     <header class="page-intro">
       <div class="eyebrow">Projects</div>
       <h1>Things I've <span class="highlight">made.</span></h1>
-      <p>Open-source tools and client platforms, each with a short write-up.</p>
+      <p>A book-publishing project bringing together web development, visual design, and motion video.</p>
     </header>
     <section class="card-grid" aria-label="Selected projects">
-      <article class="content-card project-card">
-        <div class="card-kicker">Open source · 01</div>
-        <h2>ServerTrack (fixedv6)</h2>
-        <p>A server-side Conversion API gateway exploring first-party event routing for CMS-based sites.</p>
-        <a class="project-link" href="https://github.com/yaratul2005/fixedv6" rel="noopener noreferrer">Explore the repository ↗</a>
-      </article>
-      <article class="content-card project-card">
-        <div class="card-kicker">Open source · 02</div>
-        <h2>WirePhoenix</h2>
-        <p>A PHP Unix-socket and protocol transport library for inter-process communication.</p>
-        <a class="project-link" href="https://github.com/yaratul2005/WirePhoenix" rel="noopener noreferrer">Explore the repository ↗</a>
-      </article>
-      <article class="content-card project-card">
-        <div class="card-kicker">SaaS · 03</div>
-        <h2>Great 10</h2>
-        <p>A licensing dashboard and product-validation framework.</p>
-        <a class="project-link" href="https://great10.xyz" rel="noopener noreferrer">Visit Great 10 ↗</a>
-      </article>
-      <article class="content-card project-card">
-        <div class="card-kicker">Platform · 04</div>
-        <h2>Adrift Book</h2>
-        <p>A memoir publishing website for authors in the USA.</p>
-        <a class="project-link" href="https://www.adriftbook.com/" rel="noopener noreferrer">Visit Adrift Book ↗</a>
-      </article>
-      <article class="content-card project-card">
-        <div class="card-kicker">E-commerce · 05</div>
-        <h2>TechPlus BD</h2>
-        <p>A storefront interface for a gadget retailer in Bangladesh.</p>
-        <a class="project-link" href="https://techplus.bd" rel="noopener noreferrer">Visit TechPlus BD ↗</a>
+      <article class="content-card project-card project-featured">
+        <div class="project-overview">
+          <div class="card-kicker">Publishing · Website · Visual media</div>
+          <h2>Adrift</h2>
+          <p>I developed the Adrift Wix website, created graphics, and produced a motion-video trailer for the book. The project also features a 3D book mockup.</p>
+          <a class="project-link" href="https://www.adriftbook.com/" target="_blank" rel="noopener noreferrer">Visit Adrift Book ↗</a>
+        </div>
+        <div class="project-showcase">
+          <img class="project-book-mockup" src="/media/adrift_book_3d.webp" alt="3D mockup of the Adrift book" width="1344" height="2198" loading="lazy">
+          <video class="project-trailer" controls playsinline preload="metadata" poster="/media/adrift_book_3d.webp" aria-label="Adrift book motion-video trailer">
+            <source src="https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4">Open the Adrift trailer</a>.
+          </video>
+        </div>
       </article>
     </section>
   </main>

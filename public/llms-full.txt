@@ -12,35 +12,13 @@ Yaser Ahmmed Ratul is a full-stack developer based in Cumilla, Bangladesh. His w
 
 ## Selected projects
 
-### ServerTrack (fixedv6)
+### Adrift
 
-An open-source PHP project exploring server-side Conversion API routing for CMS-based sites.
-
-- Repository: https://github.com/yaratul2005/fixedv6
-
-### WirePhoenix
-
-A PHP library for Unix-socket transport and inter-process communication.
-
-- Repository: https://github.com/yaratul2005/WirePhoenix
-
-### Great 10
-
-A software licensing dashboard and product-validation framework.
-
-- Website: https://great10.xyz
-
-### Adrift Book
-
-A memoir publishing platform for authors.
+Developed the Wix website, created graphics, produced a motion-video trailer, and created a 3D book mockup for this book-publishing project.
 
 - Website: https://www.adriftbook.com/
-
-### TechPlus BD
-
-A gadget e-commerce storefront.
-
-- Website: https://techplus.bd
+- Trailer: https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4
+- Project details: https://yaratul.com/projects
 
 ## Research and guides
 

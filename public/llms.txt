@@ -12,11 +12,7 @@
 
 ## Selected work
 
-- [ServerTrack](https://github.com/yaratul2005/fixedv6): Open-source PHP project exploring server-side Conversion API routing.
-- [WirePhoenix](https://github.com/yaratul2005/WirePhoenix): PHP library for Unix-socket transport and inter-process communication.
-- [Great 10](https://great10.xyz): Software licensing dashboard and product-validation framework.
-- [Adrift Book](https://www.adriftbook.com/): Memoir publishing platform.
-- [TechPlus BD](https://techplus.bd): Gadget e-commerce storefront.
+- [Adrift](https://yaratul.com/projects): Developed the Wix website, created graphics, produced a motion-video trailer, and created a 3D book mockup. [Book-publishing website](https://www.adriftbook.com/).
 
 ## Research
 
