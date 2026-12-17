@@ -1,3 +1,5 @@
+import './motion.js';
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.site-nav');
 

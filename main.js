@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import './motion.js';
 
 // Register GSAP Plugins
 gsap.registerPlugin(ScrollTrigger);
