@@ -707,6 +707,48 @@ button { font: inherit; }
 .certificate-grid .content-card { min-height: auto; }
 .certificate-grid .content-card h2 { font-size: 24px; }
 
+.certificate-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.certificate-copy h3 {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.certificate-copy p {
+  margin: 0;
+  color: #45443d;
+}
+
+.certificate-verify {
+  display: inline-flex;
+  margin-top: 22px;
+  color: var(--green-dark);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-underline-offset: 4px;
+}
+
+.certificate-image {
+  display: block;
+  border: 1px solid rgba(55, 54, 47, 0.3);
+  background: #fff;
+}
+
+.certificate-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -848,6 +890,7 @@ button { font: inherit; }
   .note-row, .experience-row { grid-template-columns: 1fr; gap: 8px; }
   .note-row .meta { padding-top: 0; }
   .project-featured { grid-template-columns: minmax(0, 1fr); }
+  .certificate-card { grid-template-columns: minmax(0, 1fr); }
   .page-intro { padding: 68px 0 42px; }
   .education-grid { grid-template-columns: 1fr; }
   .education-section { padding-bottom: 76px; }
