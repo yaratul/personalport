@@ -5,10 +5,12 @@
 ## Canonical pages
 
 - [Home](https://yaratul.com/): Profile and recent work.
-- [Experience](https://yaratul.com/experience): Selected product and platform work.
+- [Experience](https://yaratul.com/experience): Professional experience, education, certificates, and technical skills.
 - [Research and field notes](https://yaratul.com/field-notes): Research and practical guides.
-- [Projects](https://yaratul.com/projects): Open-source tools and client platforms.
+- [Projects](https://yaratul.com/projects): Project portfolio, currently featuring Adrift, a book-publishing project.
 - [Gallery](https://yaratul.com/gallery): Portraits and personal photographs.
+- [WordPress development](https://yaratul.com/wordpress-development): WordPress and WooCommerce development services.
+- [Conversion API setup](https://yaratul.com/conversion-api-setup): Consent-aware server-side conversion tracking guidance.
 
 ## Selected work
 
