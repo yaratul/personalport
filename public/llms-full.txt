@@ -33,6 +33,13 @@ A public Next.js and TypeScript media-discovery project using TMDB for movie and
 - Portfolio entry: https://yaratul.com/projects#streamflix
 - Source repository: https://github.com/yaratul2005/StreamFlix
 
+### WirePhoenix (PhoenixWire Transport)
+
+A custom message-oriented real-time transport protocol for PHP applications. The README describes a native C/C++ core exposed through a PHP extension, compact binary framing, synchronous and asynchronous APIs, backpressure, heartbeats, and bearer-token handshake authentication. It is intended for server-to-server, mobile, IoT, gaming, and internal application traffic, not browser interoperability or WebSocket replacement. The repository includes benchmark tooling but publishes no measured benchmark results. Its README displays an MIT badge, but no LICENSE file is currently present, so the portfolio does not describe the repository as openly licensed.
+
+- Portfolio entry: https://yaratul.com/projects#wirephoenix
+- Source repository: https://github.com/yaratul2005/WirePhoenix
+
 ## Research and guides
 
 - [Research and field notes](https://yaratul.com/field-notes)

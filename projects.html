@@ -12,17 +12,17 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#e60026">
   <title>Projects | Yaser Ahmmed Ratul</title>
-  <meta name="description" content="Explore Adrift and StreamFlix: a Wix book-publishing project and a public Next.js media app using TMDB data, responsive design, and TypeScript.">
+  <meta name="description" content="Explore Adrift, StreamFlix, and WirePhoenix: a publishing website, a TMDB-powered media app, and a PHP extension for custom real-time transport.">
   <link rel="canonical" href="https://yaratul.com/projects">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Yaser Ahmmed Ratul">
-  <meta property="og:description" content="Adrift combines Wix development and motion graphics; StreamFlix is a public Next.js and TypeScript media-discovery app with TMDB integration.">
+  <meta property="og:description" content="Adrift, StreamFlix, and WirePhoenix: portfolio work spanning Wix, TMDB-backed media discovery, and a native transport protocol for PHP.">
   <meta property="og:url" content="https://yaratul.com/projects">
   <meta property="og:image" content="https://yaratul.com/media/adrift_book_3d.webp">
   <meta property="og:image:alt" content="3D mockup of the Adrift book">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Yaser Ahmmed Ratul">
-  <meta name="twitter:description" content="Adrift combines Wix development and motion graphics; StreamFlix is a public Next.js and TypeScript media-discovery app with TMDB integration.">
+  <meta name="twitter:description" content="Adrift, StreamFlix, and WirePhoenix: portfolio work spanning Wix, TMDB-backed media discovery, and a native transport protocol for PHP.">
   <meta name="twitter:image" content="https://yaratul.com/media/adrift_book_3d.webp">
   <link rel="stylesheet" href="/field-notes.css">
   <script type="application/ld+json">
@@ -32,7 +32,7 @@
     "@id": "https://yaratul.com/projects#page",
     "url": "https://yaratul.com/projects",
     "name": "Projects | Yaser Ahmmed Ratul",
-    "description": "Selected work by Yaser Ahmmed Ratul, including the Adrift publishing project and the StreamFlix media-discovery application.",
+    "description": "Selected work by Yaser Ahmmed Ratul, including the Adrift publishing project, StreamFlix media discovery app, and WirePhoenix PHP transport protocol.",
     "author": { "@id": "https://yaratul.com/#person" },
     "isPartOf": { "@id": "https://yaratul.com/#website" },
     "mainEntity": {
@@ -69,6 +69,22 @@
             "programmingLanguage": ["TypeScript", "JavaScript"],
             "runtimePlatform": "Next.js 13+",
             "image": "https://yaratul.com/media/streamflix-login.png",
+            "author": { "@id": "https://yaratul.com/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://yaratul.com/projects#wirephoenix",
+            "name": "WirePhoenix (PhoenixWire Transport)",
+            "description": "Custom message-oriented real-time transport for PHP applications, with a native C/C++ core exposed through a PHP extension. Designed for server-to-server and internal traffic; it is not a browser-compatible WebSocket replacement.",
+            "url": "https://github.com/yaratul2005/WirePhoenix",
+            "codeRepository": "https://github.com/yaratul2005/WirePhoenix",
+            "programmingLanguage": ["PHP", "C", "C++"],
+            "runtimePlatform": "PHP 7.4+",
+            "image": "https://yaratul.com/media/wirephoenix-logo.png",
             "author": { "@id": "https://yaratul.com/#person" }
           }
         }
@@ -150,6 +166,35 @@
           <figure class="project-preview">
             <img class="project-screenshot" src="/media/streamflix-login.png" alt="StreamFlix sign-in screen in a dark theme, showing login and registration controls." width="1718" height="767" loading="lazy">
             <figcaption class="project-caption">Sign-in interface from the project README.</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="content-card project-card project-featured project-wirephoenix" id="wirephoenix">
+        <div class="project-overview">
+          <div class="card-kicker">PHP extension · Native C/C++ · Binary transport</div>
+          <h2>WirePhoenix</h2>
+          <p>PhoenixWire is a custom real-time transport protocol for PHP applications. Its native C/C++ core is exposed through a PHP extension, with synchronous and asynchronous APIs, compact message framing, backpressure, and heartbeat support.</p>
+          <ul class="project-services" aria-label="WirePhoenix technologies">
+            <li>
+              <img src="/icons/skills/php.svg" alt="" aria-hidden="true" width="22" height="22">
+              <span>PHP 7.4+ extension</span>
+            </li>
+            <li>
+              <img src="/icons/skills/generic-code-xml.svg" alt="" aria-hidden="true" width="22" height="22">
+              <span>Native C/C++ core</span>
+            </li>
+            <li>
+              <img src="/icons/skills/generic-server.svg" alt="" aria-hidden="true" width="22" height="22">
+              <span>Custom binary transport</span>
+            </li>
+          </ul>
+          <p class="project-note">Designed for server-to-server and internal application traffic; it is not browser-interoperable or a WebSocket drop-in. The README includes benchmark tooling but publishes no measured results.</p>
+          <a class="project-link" href="https://github.com/yaratul2005/WirePhoenix" target="_blank" rel="noopener noreferrer">Explore WirePhoenix on GitHub ↗</a>
+        </div>
+        <div class="project-showcase">
+          <figure class="project-preview project-wirephoenix-preview">
+            <img class="project-mark" src="/media/wirephoenix-logo.png" alt="PhoenixWire orange phoenix logo" width="900" height="900" loading="lazy">
+            <figcaption class="project-caption">PhoenixWire transport protocol logo.</figcaption>
           </figure>
         </div>
       </article>

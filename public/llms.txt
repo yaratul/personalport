@@ -7,7 +7,7 @@
 - [Home](https://yaratul.com/): Profile and recent work.
 - [Experience](https://yaratul.com/experience): Professional experience, education, certificates, and technical skills.
 - [Research and field notes](https://yaratul.com/field-notes): Research and practical guides.
-- [Projects](https://yaratul.com/projects): Project portfolio featuring Adrift and StreamFlix.
+- [Projects](https://yaratul.com/projects): Project portfolio featuring Adrift, StreamFlix, and WirePhoenix.
 - [Gallery](https://yaratul.com/gallery): Portraits and personal photographs.
 - [WordPress development](https://yaratul.com/wordpress-development): WordPress and WooCommerce development services.
 - [Conversion API setup](https://yaratul.com/conversion-api-setup): Consent-aware server-side conversion tracking guidance.
@@ -16,6 +16,7 @@
 
 - [Adrift](https://yaratul.com/projects): Developed the Wix website, created graphics, produced a motion-video trailer, and created a 3D book mockup. [Book-publishing website](https://www.adriftbook.com/).
 - [StreamFlix](https://yaratul.com/projects#streamflix): 2027 public GitHub project built with Next.js and TypeScript, using TMDB for media metadata. The repository says it does not host content and uses an external playback provider; no license file is listed in the repository.
+- [WirePhoenix (PhoenixWire Transport)](https://yaratul.com/projects#wirephoenix): PHP extension for a custom C/C++ real-time transport protocol. The README describes compact framing, async and sync APIs, backpressure, and heartbeat support. The README shows an MIT badge, but the repository currently has no LICENSE file.
 
 ## Research
 

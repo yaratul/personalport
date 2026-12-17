@@ -613,6 +613,17 @@ button { font: inherit; }
   object-fit: cover;
 }
 
+.project-mark {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  padding: 28px;
+  background: #0a0a0a;
+  object-fit: contain;
+}
+
 .project-caption {
   margin-top: 10px;
   color: var(--muted);
