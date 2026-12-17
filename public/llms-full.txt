@@ -26,6 +26,13 @@ Developed the Wix website, created graphics, produced a motion-video trailer, an
 - Trailer: https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4
 - Project details: https://yaratul.com/projects
 
+### StreamFlix (2027)
+
+A public Next.js and TypeScript media-discovery project using TMDB for movie and TV metadata. The README describes search, responsive layouts, theme switching, and account features for watch history and favorites. The project states it does not host media and uses an external playback provider. The repository currently has no LICENSE file, so it is described as a public project rather than as an openly licensed package.
+
+- Portfolio entry: https://yaratul.com/projects#streamflix
+- Source repository: https://github.com/yaratul2005/StreamFlix
+
 ## Research and guides
 
 - [Research and field notes](https://yaratul.com/field-notes)

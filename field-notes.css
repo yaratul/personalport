@@ -602,6 +602,31 @@ button { font: inherit; }
   background: #e4ddca;
 }
 
+.project-preview { margin: 0; }
+
+.project-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: #0a0a0a;
+  object-fit: cover;
+}
+
+.project-caption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.project-note {
+  margin-top: 18px !important;
+  color: var(--muted) !important;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
 .project-trailer {
   display: block;
   grid-column: 1 / -1;

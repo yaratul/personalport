@@ -12,17 +12,17 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#e60026">
   <title>Projects | Yaser Ahmmed Ratul</title>
-  <meta name="description" content="Explore Adrift, a book-publishing project for which Yaser Ahmmed Ratul developed the Wix website, created graphics, and produced a motion-video trailer.">
+  <meta name="description" content="Explore Adrift and StreamFlix: a Wix book-publishing project and a public Next.js media app using TMDB data, responsive design, and TypeScript.">
   <link rel="canonical" href="https://yaratul.com/projects">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Yaser Ahmmed Ratul">
-  <meta property="og:description" content="Adrift: Wix website development, book mockup, graphics, and motion-video trailer by Yaser Ahmmed Ratul.">
+  <meta property="og:description" content="Adrift combines Wix development and motion graphics; StreamFlix is a public Next.js and TypeScript media-discovery app with TMDB integration.">
   <meta property="og:url" content="https://yaratul.com/projects">
   <meta property="og:image" content="https://yaratul.com/media/adrift_book_3d.webp">
   <meta property="og:image:alt" content="3D mockup of the Adrift book">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Yaser Ahmmed Ratul">
-  <meta name="twitter:description" content="Adrift: Wix website development, book mockup, graphics, and motion-video trailer by Yaser Ahmmed Ratul.">
+  <meta name="twitter:description" content="Adrift combines Wix development and motion graphics; StreamFlix is a public Next.js and TypeScript media-discovery app with TMDB integration.">
   <meta name="twitter:image" content="https://yaratul.com/media/adrift_book_3d.webp">
   <link rel="stylesheet" href="/field-notes.css">
   <script type="application/ld+json">
@@ -32,26 +32,45 @@
     "@id": "https://yaratul.com/projects#page",
     "url": "https://yaratul.com/projects",
     "name": "Projects | Yaser Ahmmed Ratul",
-    "description": "Adrift project: Wix website development, graphics, a 3D book mockup, and a motion-video trailer.",
+    "description": "Selected work by Yaser Ahmmed Ratul, including the Adrift publishing project and the StreamFlix media-discovery application.",
     "author": { "@id": "https://yaratul.com/#person" },
     "isPartOf": { "@id": "https://yaratul.com/#website" },
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": [
         {
-          "@type": "CreativeWork",
+          "@type": "ListItem",
           "position": 1,
-          "name": "Adrift",
-          "description": "Wix website development, promotional graphics, a 3D book mockup, and a motion-video trailer.",
-          "url": "https://www.adriftbook.com/",
-          "image": "https://yaratul.com/media/adrift_book_3d.webp",
-          "video": {
-            "@type": "VideoObject",
-            "name": "Adrift book trailer",
-            "contentUrl": "https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4",
-            "thumbnailUrl": "https://yaratul.com/media/adrift_book_3d.webp"
-          },
-          "author": { "@id": "https://yaratul.com/#person" }
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Adrift",
+            "description": "Wix website development, promotional graphics, a 3D book mockup, and a motion-video trailer.",
+            "url": "https://www.adriftbook.com/",
+            "image": "https://yaratul.com/media/adrift_book_3d.webp",
+            "video": {
+              "@type": "VideoObject",
+              "name": "Adrift book trailer",
+              "contentUrl": "https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4",
+              "thumbnailUrl": "https://yaratul.com/media/adrift_book_3d.webp"
+            },
+            "author": { "@id": "https://yaratul.com/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://yaratul.com/projects#streamflix",
+            "name": "StreamFlix",
+            "description": "Public Next.js and TypeScript media-discovery project using TMDB for metadata. The repository states that it does not host media and uses an external third-party playback provider.",
+            "url": "https://github.com/yaratul2005/StreamFlix",
+            "codeRepository": "https://github.com/yaratul2005/StreamFlix",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "runtimePlatform": "Next.js 13+",
+            "image": "https://yaratul.com/media/streamflix-login.png",
+            "author": { "@id": "https://yaratul.com/#person" }
+          }
         }
       ]
     }
@@ -73,7 +92,7 @@
     <header class="page-intro">
       <div class="eyebrow">Projects</div>
       <h1>Things I've <span class="highlight">made.</span></h1>
-      <p>A book-publishing project bringing together web development, visual design, and motion video.</p>
+      <p>Selected work spanning publishing, media discovery, web development, visual design, and API integration.</p>
     </header>
     <section class="card-grid" aria-label="Selected projects">
       <article class="content-card project-card project-featured">
@@ -104,6 +123,35 @@
           <source src="https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4" type="video/mp4">
           Your browser does not support embedded video. <a href="https://z1kabhoziryzqnyx.public.blob.vercel-storage.com/adrift%20qrr%20%281%29-SU5l3druGu4VCugIDh7jzPy6urCzL7.mp4">Open the Adrift trailer</a>.
         </video>
+      </article>
+      <article class="content-card project-card project-featured project-streamflix" id="streamflix">
+        <div class="project-overview">
+          <div class="card-kicker">Public repository · 2027 · TMDB API</div>
+          <h2>StreamFlix</h2>
+          <p>An educational media-discovery app built with Next.js and TypeScript. It uses TMDB for movie and TV metadata, with search and account features for watch history and favorites.</p>
+          <ul class="project-services" aria-label="StreamFlix technologies">
+            <li>
+              <img src="/icons/skills/react.svg" alt="" aria-hidden="true" width="22" height="22">
+              <span>Next.js · React</span>
+            </li>
+            <li>
+              <img src="/icons/skills/typescript.svg" alt="" aria-hidden="true" width="22" height="22">
+              <span>TypeScript</span>
+            </li>
+            <li>
+              <img src="/icons/skills/generic-database.svg" alt="" aria-hidden="true" width="22" height="22">
+              <span>TMDB API · media metadata</span>
+            </li>
+          </ul>
+          <p class="project-note">The repository states that StreamFlix does not host media and uses an external playback provider. Use only with content you are authorized to access and in accordance with local laws.</p>
+          <a class="project-link" href="https://github.com/yaratul2005/StreamFlix" target="_blank" rel="noopener noreferrer">View public source on GitHub ↗</a>
+        </div>
+        <div class="project-showcase">
+          <figure class="project-preview">
+            <img class="project-screenshot" src="/media/streamflix-login.png" alt="StreamFlix sign-in screen in a dark theme, showing login and registration controls." width="1718" height="767" loading="lazy">
+            <figcaption class="project-caption">Sign-in interface from the project README.</figcaption>
+          </figure>
+        </div>
       </article>
     </section>
   </main>
