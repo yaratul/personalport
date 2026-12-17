@@ -532,11 +532,20 @@ button { font: inherit; }
 }
 
 .project-featured {
+  --project-card-inset: clamp(22px, 3.2vw, 38px);
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
+  padding: var(--project-card-inset);
+}
+
+.project-overview {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .project-overview h2 {
@@ -548,9 +557,36 @@ button { font: inherit; }
   line-height: 1.1;
 }
 
-.project-overview p {
-  margin: 0;
-  color: #45443d;
+.project-services {
+  display: grid;
+  width: 100%;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-services li {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(55, 54, 47, 0.3);
+  padding: 10px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.project-services img,
+.project-services svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  color: var(--green-dark);
+  object-fit: contain;
 }
 
 .project-showcase {
@@ -567,7 +603,9 @@ button { font: inherit; }
 
 .project-trailer {
   display: block;
-  width: 100%;
+  grid-column: 1 / -1;
+  width: calc(100% + var(--project-card-inset) + var(--project-card-inset));
+  margin-inline: calc(0px - var(--project-card-inset));
   aspect-ratio: 16 / 9;
   background: #111;
 }
