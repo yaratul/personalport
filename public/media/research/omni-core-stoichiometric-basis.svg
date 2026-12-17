@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+  <title id="title">Idealized Sabatier reaction material and heat balance</title>
+  <desc id="desc">For one kilomole per hour of carbon dioxide at complete conversion and exact stoichiometric feed, four kilomoles per hour of hydrogen yield one kilomole per hour of methane and two kilomoles per hour of water vapor. Standard reaction enthalpy at 298.15 kelvin is approximately minus 165 kilojoules per mole of carbon dioxide, corresponding to an idealized 45.8 kilowatts of reaction heat.</desc>
+  <rect width="1100" height="560" fill="#f2efe5"/>
+  <text x="54" y="58" fill="#205b49" font-family="Consolas,monospace" font-size="16" letter-spacing="2">ILLUSTRATIVE STOICHIOMETRIC BASIS</text>
+  <text x="54" y="94" fill="#1b1b18" font-family="Georgia,serif" font-size="29" font-weight="700">A material balance, not a reactor performance claim</text>
+  <rect x="54" y="126" width="270" height="200" fill="#faf8f1" stroke="#37362f" stroke-width="2"/>
+  <text x="78" y="161" fill="#69675e" font-family="Consolas,monospace" font-size="14" letter-spacing="1">IDEAL FEED BASIS</text>
+  <text x="78" y="204" fill="#1b1b18" font-family="Georgia,serif" font-size="26" font-weight="700">CO₂</text>
+  <text x="78" y="231" fill="#34332e" font-family="Arial,sans-serif" font-size="17">1 kmol/h · 44.01 kg/h</text>
+  <text x="78" y="270" fill="#1b1b18" font-family="Georgia,serif" font-size="26" font-weight="700">4 H₂</text>
+  <text x="78" y="297" fill="#34332e" font-family="Arial,sans-serif" font-size="17">8.06 kg/h</text>
+  <path d="M338 211h83m-15-13 15 13-15 13" fill="none" stroke="#205b49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="438" y="145" width="224" height="134" rx="67" fill="#205b49"/>
+  <text x="550" y="190" fill="#f5df58" text-anchor="middle" font-family="Consolas,monospace" font-size="14" letter-spacing="1">BALANCED REACTION</text>
+  <text x="550" y="225" fill="#ffffff" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700">CO₂ + 4 H₂</text>
+  <text x="550" y="257" fill="#ffffff" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700">→ CH₄ + 2 H₂O(g)</text>
+  <path d="M676 211h83m-15-13 15 13-15 13" fill="none" stroke="#205b49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="776" y="126" width="270" height="200" fill="#faf8f1" stroke="#37362f" stroke-width="2"/>
+  <text x="800" y="161" fill="#69675e" font-family="Consolas,monospace" font-size="14" letter-spacing="1">IDEAL PRODUCTS</text>
+  <text x="800" y="204" fill="#1b1b18" font-family="Georgia,serif" font-size="26" font-weight="700">CH₄</text>
+  <text x="800" y="231" fill="#34332e" font-family="Arial,sans-serif" font-size="17">1 kmol/h · 16.04 kg/h</text>
+  <text x="800" y="270" fill="#1b1b18" font-family="Georgia,serif" font-size="26" font-weight="700">2 H₂O(g)</text>
+  <text x="800" y="297" fill="#34332e" font-family="Arial,sans-serif" font-size="17">36.03 kg/h</text>
+  <rect x="54" y="346" width="992" height="126" fill="#fff" stroke="#37362f" stroke-width="2"/>
+  <text x="82" y="385" fill="#69675e" font-family="Consolas,monospace" font-size="14" letter-spacing="1">STANDARD REACTION ENTHALPY · 298.15 K · WATER VAPOR PRODUCT</text>
+  <text x="82" y="434" fill="#1b1b18" font-family="Georgia,serif" font-size="31" font-weight="700">ΔH°ᵣ ≈ −165.0 kJ/mol CO₂</text>
+  <text x="627" y="432" fill="#205b49" font-family="Georgia,serif" font-size="26" font-weight="700">≈ 45.8 kW released*</text>
+  <text x="54" y="510" fill="#34332e" font-family="Arial,sans-serif" font-size="16">*At 1 kmol/h CO₂ and complete conversion. Derived ideal reaction heat only—not measured duty, cooling demand,</text>
+  <text x="54" y="536" fill="#34332e" font-family="Arial,sans-serif" font-size="16">or a prediction for the proposed concept. Assumes exact stoichiometric feed, no side reactions, and standard</text>
+  <text x="54" y="562" fill="#34332e" font-family="Arial,sans-serif" font-size="16">gas-phase enthalpies; actual process behavior depends on operating conditions and system boundaries.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual evidence map for evaluating Omni-Core restart resilience</title>
+  <desc id="desc">A high-level research diagram: variable hydrogen feed enters a reactor concept under study, which has candidate catalyst, activation, and thermal-management zones. Measurements of inlet and outlet gas, temperature, pressure drop, energy, and cycle history feed an independent comparison against a defined baseline. The diagram is conceptual, not to scale, and not a construction drawing.</desc>
+  <rect width="1100" height="620" fill="#f2efe5"/>
+  <text x="52" y="56" fill="#205b49" font-family="Consolas,monospace" font-size="16" letter-spacing="2">CONCEPTUAL EVALUATION MAP · NOT TO SCALE</text>
+  <text x="52" y="94" fill="#1b1b18" font-family="Georgia,serif" font-size="29" font-weight="700">What would need to be measured?</text>
+  <rect x="52" y="151" width="205" height="126" fill="#faf8f1" stroke="#37362f" stroke-width="2"/>
+  <text x="154" y="188" text-anchor="middle" fill="#69675e" font-family="Consolas,monospace" font-size="13" letter-spacing="1">INPUT CONDITION</text>
+  <text x="154" y="224" text-anchor="middle" fill="#1b1b18" font-family="Georgia,serif" font-size="22" font-weight="700">Variable H₂</text>
+  <text x="154" y="251" text-anchor="middle" fill="#34332e" font-family="Arial,sans-serif" font-size="16">feed availability</text>
+  <path d="M271 214h54m-14-12 14 12-14 12" fill="none" stroke="#205b49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="343" y="133" width="400" height="164" rx="82" fill="#fff" stroke="#37362f" stroke-width="3"/>
+  <ellipse cx="543" cy="215" rx="146" ry="62" fill="#e9e4d5" stroke="#205b49" stroke-width="2"/>
+  <ellipse cx="543" cy="215" rx="91" ry="42" fill="#f5df58" stroke="#205b49" stroke-width="2"/>
+  <ellipse cx="543" cy="215" rx="38" ry="24" fill="#e6a14a" stroke="#37362f" stroke-width="2"/>
+  <text x="543" y="187" text-anchor="middle" fill="#1b1b18" font-family="Consolas,monospace" font-size="12">CANDIDATE ZONES</text>
+  <text x="543" y="220" text-anchor="middle" fill="#1b1b18" font-family="Arial,sans-serif" font-size="13">activation hypothesis</text>
+  <text x="543" y="247" text-anchor="middle" fill="#1b1b18" font-family="Arial,sans-serif" font-size="13">catalyst / heat hypotheses</text>
+  <path d="M757 214h54m-14-12 14 12-14 12" fill="none" stroke="#205b49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="829" y="151" width="219" height="126" fill="#faf8f1" stroke="#37362f" stroke-width="2"/>
+  <text x="938" y="188" text-anchor="middle" fill="#69675e" font-family="Consolas,monospace" font-size="13" letter-spacing="1">OUTPUT EVIDENCE</text>
+  <text x="938" y="224" text-anchor="middle" fill="#1b1b18" font-family="Georgia,serif" font-size="22" font-weight="700">Gas + heat</text>
+  <text x="938" y="251" text-anchor="middle" fill="#34332e" font-family="Arial,sans-serif" font-size="16">measured, not assumed</text>
+  <path d="M543 314v46m0-14-12 14m12-14 12 14" fill="none" stroke="#205b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="52" y="380" width="996" height="174" fill="#205b49"/>
+  <text x="80" y="419" fill="#f5df58" font-family="Consolas,monospace" font-size="14" letter-spacing="1">COMPARE EVERY RUN WITH A DEFINED BASELINE</text>
+  <line x1="80" y1="439" x2="1020" y2="439" stroke="#ffffff" stroke-opacity=".4"/>
+  <text x="80" y="478" fill="#ffffff" font-family="Arial,sans-serif" font-size="17">Inlet / outlet composition</text>
+  <text x="80" y="510" fill="#ffffff" font-family="Arial,sans-serif" font-size="15">CO₂ conversion · CH₄ selectivity · residual H₂</text>
+  <text x="420" y="478" fill="#ffffff" font-family="Arial,sans-serif" font-size="17">Thermal &amp; mechanical data</text>
+  <text x="420" y="510" fill="#ffffff" font-family="Arial,sans-serif" font-size="15">Temperature profile · pressure drop · cycle history</text>
+  <text x="777" y="478" fill="#ffffff" font-family="Arial,sans-serif" font-size="17">Energy &amp; restart</text>
+  <text x="777" y="510" fill="#ffffff" font-family="Arial,sans-serif" font-size="15">Energy per product · defined restart endpoint</text>
+  <text x="52" y="588" fill="#34332e" font-family="Arial,sans-serif" font-size="15">Illustrative research framework only. The source concept has no verified prototype, measurements, or validated operating data.</text>
+</svg>

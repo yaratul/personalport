@@ -12,19 +12,20 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#e60026">
   <title>Omni-Core: Restart Resilience in Sabatier Methanation | Yaser Ahmmed Ratul</title>
-  <meta name="description" content="An early concept review of thermal management and restart resilience for intermittent Sabatier methanation. No prototype, performance results, or validated design claims are presented.">
+  <meta name="description" content="A concept review of restart resilience in Sabatier methanation, with a cited ideal stoichiometric example, original diagrams, and a proposed measurement framework. No device performance results are claimed.">
   <meta name="author" content="Yaser Ahmmed Ratul">
   <link rel="canonical" href="https://yaratul.com/omni-core-research">
   <link rel="sitemap" type="application/xml" href="https://yaratul.com/sitemap.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yaratul.com/omni-core-research">
   <meta property="og:title" content="Omni-Core: Restart Resilience in Sabatier Methanation">
-  <meta property="og:description" content="A clearly scoped concept note on restart resilience, thermal management, and evidence needed to evaluate an early reactor concept.">
-  <meta property="og:image" content="https://yaratul.com/media/yar.jpeg">
+  <meta property="og:description" content="A concept note with a cited ideal material and heat balance, original diagrams, and a practical plan for evaluating restart resilience.">
+  <meta property="og:image" content="https://yaratul.com/media/research/omni-core-stoichiometric-basis.svg">
   <meta property="article:author" content="Yaser Ahmmed Ratul">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Omni-Core: Restart Resilience in Sabatier Methanation">
-  <meta name="twitter:description" content="Early concept note; no prototype or verified performance claims.">
+  <meta name="twitter:description" content="Cited stoichiometric example and original diagrams; no device performance results claimed.">
+  <meta name="twitter:image" content="https://yaratul.com/media/research/omni-core-stoichiometric-basis.svg">
   <link rel="stylesheet" href="/field-notes.css">
   <link rel="stylesheet" href="/research.css">
   <script type="application/ld+json">
@@ -34,10 +35,11 @@
     "@id": "https://yaratul.com/omni-core-research#article",
     "url": "https://yaratul.com/omni-core-research",
     "headline": "Omni-Core: A Conceptual Research Note on Restart Resilience in Sabatier Methanation",
-    "description": "An early concept review of thermal management and restart resilience for intermittent Sabatier methanation. No prototype, performance results, or validated design claims are presented.",
-    "abstract": "This concept note examines whether catalyst activation and restart behavior in a proposed Sabatier methanation concept could be studied independently from the thermal inertia of its pressure boundary. It identifies research questions around intermittent hydrogen supply, heat management, catalyst durability, and supervisory control. It reports no experiments or verified performance outcomes; quantitative claims in the source notes require full citations and independent review.",
+    "description": "A concept review of restart resilience in Sabatier methanation, with a cited ideal stoichiometric example, original diagrams, and a proposed measurement framework. No device performance results are claimed.",
+    "abstract": "This concept note examines whether catalyst activation and restart behavior in a proposed Sabatier methanation concept could be studied independently from the thermal inertia of its pressure boundary. It provides an idealized stoichiometric material and reaction-enthalpy example derived from NIST Chemistry WebBook data, original conceptual figures, and a proposed measurement plan. It reports no device experiments or verified performance outcomes; quantitative design claims in the source notes require full citations and independent review.",
     "creativeWorkStatus": "Draft",
-    "dateModified": "2026-12-16",
+    "dateModified": "2026-12-17",
+    "image": "https://yaratul.com/media/research/omni-core-stoichiometric-basis.svg",
     "author": {
       "@type": "Person",
       "@id": "https://yaratul.com/#person",
@@ -76,30 +78,32 @@
   <main id="main" class="page-width research-page">
     <article>
       <header class="research-hero">
-        <p class="research-eyebrow">Research / Concept note v0.1</p>
+        <p class="research-eyebrow">Research / Concept note v0.2</p>
         <h1>Omni-Core: A Conceptual Research Note on Restart Resilience in Sabatier Methanation</h1>
         <div class="research-byline">
           <span>By Yaser Ahmmed Ratul</span>
-          <span>Updated December 16, 2026</span>
-          <span>Early-stage concept review</span>
+            <span>Updated December 17, 2026</span>
+            <span>Early-stage concept review · v0.2</span>
         </div>
       </header>
 
       <aside class="research-notice" aria-label="Draft status and safety scope">
         <strong>Concept note — not peer reviewed.</strong>
-        <p>This page summarizes an early idea, not an engineered reactor, validated model, or operating guide. It reports no experiments or verified performance results. Numerical targets from the source notes are omitted because their assumptions and references have not been independently checked.</p>
+        <p>This page summarizes an early idea, not an engineered reactor, validated model, or operating guide. It includes a stoichiometric example derived from cited reference data; that calculation describes the ideal reaction only and is not a measured result or prediction for this concept. Numerical design targets from the source notes remain unverified.</p>
       </aside>
 
       <nav class="research-toc" aria-label="Paper sections">
         <strong>In this note</strong>
         <a href="#abstract">Abstract</a>
         <a href="#motivation">Motivation</a>
+        <a href="#stoichiometric-basis">Stoichiometric basis</a>
         <a href="#concept">Concept under review</a>
         <a href="#questions">Research questions</a>
+        <a href="#measurement-plan">Measurement plan</a>
         <a href="#evidence">Evidence and accuracy</a>
         <a href="#research-plan">Research plan</a>
         <a href="#limitations">Limitations and safety</a>
-        <a href="#source-status">Source status</a>
+        <a href="#references">References</a>
       </nav>
 
       <div class="research-body">
@@ -115,8 +119,30 @@
           <p>The working notes propose Omni-Core as a compact reactor concept and discuss ways to manage those questions. This publication narrows the claim: it is a research agenda for evaluating a concept, not evidence that the proposed geometry or operating approach is safe, efficient, or superior to established reactor designs.</p>
         </section>
 
+        <section id="stoichiometric-basis">
+          <h2>2. A transparent stoichiometric example</h2>
+          <p>The balanced gas-phase reaction is CO₂ + 4 H₂ → CH₄ + 2 H₂O(g). Applying Hess’s law to NIST Chemistry WebBook standard gas-phase formation enthalpies for CO₂, H₂, CH₄, and H₂O(g) gives an ideal standard reaction enthalpy of approximately −165.0 kJ per mole of CO₂ reacted at 298.15 K (<a href="#ref-1">refs. 1–4</a>). This is a thermochemical reference calculation, not a heat-duty estimate for a real reactor.</p>
+          <figure>
+            <img src="/media/research/omni-core-stoichiometric-basis.svg" alt="Idealized Sabatier material balance for one kilomole per hour of carbon dioxide: four kilomoles per hour hydrogen feed yields one kilomole per hour methane and two kilomoles per hour water vapor. The standard reaction enthalpy corresponds to approximately 45.8 kilowatts at complete conversion; this is not reactor duty." width="1100" height="560" loading="lazy">
+            <figcaption>Figure 1. Ideal material balance and standard reaction-enthalpy example. Calculated from the balanced equation and NIST gas-phase formation enthalpies; see References. Values assume exact stoichiometric feed and complete conversion, with no side reactions.</figcaption>
+          </figure>
+          <div class="research-table-wrap">
+            <table>
+              <thead><tr><th>Stream or quantity</th><th>Ideal value on the stated basis</th><th>Interpretation</th></tr></thead>
+              <tbody>
+                <tr><td>CO₂ feed</td><td>1 kmol/h · 44.01 kg/h</td><td>Calculation basis, not a proposed operating rate</td></tr>
+                <tr><td>H₂ feed</td><td>4 kmol/h · 8.06 kg/h</td><td>Stoichiometric requirement; no excess feed assumed</td></tr>
+                <tr><td>CH₄ product</td><td>1 kmol/h · 16.04 kg/h</td><td>Theoretical yield at complete conversion and selectivity</td></tr>
+                <tr><td>H₂O vapor product</td><td>2 kmol/h · 36.03 kg/h</td><td>Gas-phase product basis at the reference state</td></tr>
+                <tr><td>Reaction heat</td><td>≈45.8 kW</td><td>Ideal standard reaction heat at 1 kmol/h CO₂; excludes sensible heat, losses, auxiliaries, and cooling-system performance</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>How to read this:</strong> The mass values are derived from stoichiometric coefficients and standard molecular weights; reaction enthalpy is derived from standard gas-phase formation enthalpies. Real conversion, selectivity, water phase, feed excess, heat recovery, and operating temperature change actual process balances. This example does not validate any Omni-Core dimensions or performance.</p>
+        </section>
+
         <section id="concept">
-          <h2>2. Concept under review</h2>
+          <h2>3. Concept under review</h2>
           <p>The source document groups several possible interventions. For clarity, this note treats them as separate research hypotheses rather than a single proven design:</p>
           <ul>
             <li><strong>Spatially differentiated catalyst zones:</strong> investigate whether different catalyst functions across a reactor could balance activation, conversion, selectivity, and catalyst lifetime.</li>
@@ -125,10 +151,14 @@
             <li><strong>Supervisory control:</strong> explore whether feed-availability forecasts and process measurements could inform safe transitions between operating and idle states.</li>
           </ul>
           <p>These are candidate topics for analysis only. The source material does not demonstrate that they can be integrated, controlled, or operated together.</p>
+          <figure>
+            <img src="/media/research/omni-core-evaluation-map.svg" alt="Conceptual evaluation map showing variable hydrogen feed entering a reactor concept with candidate catalyst, activation, and thermal-management zones, followed by gas and heat measurements. A comparison panel lists gas composition, temperature, pressure drop, energy, and restart metrics. Not to scale and not a construction drawing." width="1100" height="620" loading="lazy">
+            <figcaption>Figure 2. Research concept and evidence map. The zones are hypotheses for study; the diagram is not to scale and does not specify a buildable reactor.</figcaption>
+          </figure>
         </section>
 
         <section id="questions">
-          <h2>3. Research questions</h2>
+          <h2>4. Research questions</h2>
           <ol>
             <li>How do variable hydrogen-feed scenarios affect startup energy, thermal cycling, and catalyst durability in a clearly defined baseline process?</li>
             <li>What thermal and control trade-offs arise when catalyst activation is considered separately from the pressure-boundary temperature?</li>
@@ -138,15 +168,33 @@
           <p>These questions are proposed for future work. They are not answered by the source notes or by this concept review.</p>
         </section>
 
+        <section id="measurement-plan">
+          <h2>5. Practical measurement plan</h2>
+          <p>A useful comparison should define a baseline before testing a design change. The following measurements would make the restart-resilience question testable; none have yet been collected for this concept.</p>
+          <div class="research-table-wrap">
+            <table>
+              <thead><tr><th>Question</th><th>Measure</th><th>Report with</th></tr></thead>
+              <tbody>
+                <tr><td>What enters and leaves?</td><td>Calibrated inlet flow and inlet/outlet gas composition</td><td>CO₂ conversion, CH₄ selectivity, residual H₂, water-phase assumption, calibration uncertainty</td></tr>
+                <tr><td>How does the reactor respond?</td><td>Time-synchronized temperature measurements at multiple documented locations; inlet/outlet pressure</td><td>Sensor positions, sampling rate, steady-state criterion, temperature spread, pressure drop</td></tr>
+                <tr><td>What energy is required?</td><td>Electrical input and heating/cooling utility energy measured at defined system boundaries</td><td>Start-up energy, steady-state energy per product amount, standby energy, excluded auxiliaries</td></tr>
+                <tr><td>What does “restart” mean?</td><td>Time from a pre-defined feed-restoration event to a stated stable-output criterion</td><td>Initial thermal state, outage duration, feed ramp, criterion, repeated-run variability</td></tr>
+                <tr><td>Does cycling affect durability?</td><td>Repeated, independently logged operating and idle cycles</td><td>Cycle count, conversion/selectivity trend, pressure-drop trend, post-test catalyst characterization</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For a fair comparison, the baseline and candidate should use matched feed composition, throughput, analytical methods, system boundaries, and defined steady-state/restart criteria. Report raw time-series data, calibration details, uncertainty, run count, and excluded failures. A single best-case run is not sufficient evidence of improved reliability.</p>
+        </section>
+
         <section id="evidence">
-          <h2>4. Evidence and accuracy review</h2>
+          <h2>6. Evidence and accuracy review</h2>
           <p>The supplied notes include numerical performance targets, component dimensions, material and mass estimates, startup-time claims, and comparisons to published catalyst and control studies. The shared document does not provide complete bibliographic details or a consistent, independently reviewable calculation basis for those claims.</p>
           <p>Accordingly, this page does not repeat those figures as facts, design specifications, or expected outcomes. In particular, claims about conversion, selectivity, energy demand, rapid restart, catalyst behavior, and comparisons with other reactor families need source-by-source verification and a reconciled set of assumptions before publication as evidence.</p>
           <p>A central question also remains unresolved: improving heat transfer during operation may increase heat loss during standby, while isolating a catalyst region may complicate temperature control and mechanical design. Any proposed solution must assess these competing effects together rather than treating them as independent benefits.</p>
         </section>
 
         <section id="research-plan">
-          <h2>5. Proposed research plan</h2>
+          <h2>7. Proposed research plan</h2>
           <ol>
             <li><strong>Verify sources:</strong> assemble complete citations for each catalyst, plasma, control, and materials claim; distinguish peer-reviewed results from estimates and design assumptions.</li>
             <li><strong>Define a baseline:</strong> specify the comparison process, feed scenarios, system boundaries, and metrics before comparing alternative concepts.</li>
@@ -158,7 +206,7 @@
         </section>
 
         <section id="limitations">
-          <h2>6. Limitations and safety</h2>
+          <h2>8. Limitations and safety</h2>
           <ul>
             <li>The concept has not been peer reviewed, prototyped, or experimentally evaluated.</li>
             <li>Calculations and literature comparisons in the supplied notes have not been independently reproduced.</li>
@@ -168,8 +216,14 @@
           <p>Any future physical research would require qualified chemical and process engineers, applicable pressure-equipment and electrical standards, formal hazard analysis, and independent safety review. This concept note is not a design package or a substitute for that work.</p>
         </section>
 
-        <section id="source-status">
-          <h2>7. Source status</h2>
+        <section id="references">
+          <h2>9. References and source status</h2>
+          <ol>
+            <li id="ref-1">NIST Chemistry WebBook, SRD 69. Carbon dioxide, CO₂: gas-phase standard enthalpy of formation −393.51 ± 0.13 kJ/mol; molecular weight 44.0095. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&amp;Mask=1" target="_blank" rel="noopener noreferrer">NIST entry</a>.</li>
+            <li id="ref-2">NIST Chemistry WebBook, SRD 69. Hydrogen, H₂: elemental standard state; molecular weight 2.01588. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&amp;Mask=1" target="_blank" rel="noopener noreferrer">NIST entry</a>.</li>
+            <li id="ref-3">NIST Chemistry WebBook, SRD 69. Methane, CH₄: gas-phase standard enthalpy of formation −74.87 kJ/mol (Chase, 1998 review value); molecular weight 16.0425. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&amp;Mask=1" target="_blank" rel="noopener noreferrer">NIST entry</a>.</li>
+            <li id="ref-4">NIST Chemistry WebBook, SRD 69. Water vapor, H₂O(g): gas-phase standard enthalpy of formation −241.826 ± 0.040 kJ/mol; molecular weight 18.0153. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=1" target="_blank" rel="noopener noreferrer">NIST entry</a>.</li>
+          </ol>
           <p>Basis: author-provided, unpublished Omni-Core working notes covering concept iterations from 2025–2026. The shared version contains incomplete references for some scientific and engineering comparisons. Those citations must be completed and checked before this work is treated as a literature review or used to support technical conclusions.</p>
           <p><strong>Current status:</strong> early concept review. No external performance claims are asserted in this draft; no field or laboratory results are claimed.</p>
         </section>
