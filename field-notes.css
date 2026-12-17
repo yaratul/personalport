@@ -788,6 +788,20 @@ button { font: inherit; }
 @media (max-width: 560px) {
   .investment-grid { grid-template-columns: 1fr; }
   .investment-actions { align-items: stretch; flex-direction: column; width: 100%; }
+
+  .investment-grid.is-carousel {
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+    transition: transform 320ms ease;
+    will-change: transform;
+  }
+
+  .investment-grid.is-carousel .investment-card {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
