@@ -116,16 +116,12 @@ button { font: inherit; }
 
 .home-hero-services {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 72px);
   overflow: hidden;
   margin-top: 40px;
-  margin-bottom: 96px;
+  margin-bottom: 48px;
   border: 2px solid #0a0a0a;
-  padding: clamp(28px, 5vw, 64px);
-  background: #e60026;
+  padding: clamp(34px, 6vw, 76px);
+  background: #4b1022;
   color: #fff;
   box-shadow: 8px 8px 0 #0a0a0a;
 }
@@ -133,39 +129,40 @@ button { font: inherit; }
 .home-hero-services::before {
   position: absolute;
   top: -190px;
-  left: 34%;
+  right: 12%;
   width: 430px;
   height: 430px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(243, 211, 122, 0.26);
   border-radius: 50%;
-  box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.035), 0 0 0 64px rgba(255, 255, 255, 0.035);
+  box-shadow: 0 0 0 32px rgba(243, 211, 122, 0.055), 0 0 0 64px rgba(243, 211, 122, 0.055);
   content: "";
   pointer-events: none;
 }
 
-.hero-service-copy,
-.hero-service-panels {
+.hero-service-copy {
   position: relative;
   z-index: 1;
   min-width: 0;
+  max-width: 980px;
 }
 
 .home-hero-services .eyebrow {
-  color: #fff;
+  color: #f3d37a;
 }
 
 .home-hero-services h1 {
-  max-width: 680px;
+  max-width: 940px;
   margin: 22px 0;
   color: #fff;
-  font-size: clamp(42px, 5.3vw, 72px);
+  font-size: clamp(42px, 5.5vw, 74px);
   letter-spacing: -0.055em;
   line-height: 1.02;
 }
 
 .home-hero-services h1 span {
+  color: #f3d37a;
   text-decoration: underline;
-  text-decoration-color: #fff;
+  text-decoration-color: #f3d37a;
   text-decoration-thickness: 0.09em;
   text-underline-offset: 0.12em;
 }
@@ -187,27 +184,27 @@ button { font: inherit; }
 }
 
 .home-hero-services .hero-whatsapp {
-  border-color: #0a0a0a;
-  background: #0a0a0a;
-  color: #fff;
+  border-color: #f3d37a;
+  background: #f3d37a;
+  color: #4b1022;
 }
 
 .home-hero-services .hero-whatsapp:hover {
   border-color: #fff;
   background: #fff;
-  color: #0a0a0a;
+  color: #4b1022;
 }
 
 .home-hero-services .hero-email {
-  border-color: #fff;
-  background: #fff;
-  color: #0a0a0a;
+  border-color: #f3d37a;
+  background: transparent;
+  color: #fff;
 }
 
 .home-hero-services .hero-email:hover {
-  border-color: #0a0a0a;
-  background: #0a0a0a;
-  color: #fff;
+  border-color: #f3d37a;
+  background: #f3d37a;
+  color: #4b1022;
 }
 
 .hero-response-note {
@@ -217,19 +214,63 @@ button { font: inherit; }
   font-size: 13px;
 }
 
-.hero-service-panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: clamp(10px, 1.2vw, 16px);
+.home-service-rail {
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(12px, 2vw, 24px);
+  background: #f3d37a;
+}
+
+.home-service-rail:focus-visible {
+  outline: 3px solid #4b1022;
+  outline-offset: -6px;
+}
+
+.home-service-track {
+  display: flex;
+  width: 400%;
+  animation: home-service-scroll 36s linear infinite;
+}
+
+.home-service-set {
+  display: flex;
+  flex: 0 0 50%;
+  min-width: 0;
+}
+
+@keyframes home-service-scroll {
+  0%, 44% { transform: translateX(0); }
+  50%, 94% { transform: translateX(-25%); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (hover: hover) {
+  .home-service-rail:hover .home-service-track {
+    animation-play-state: paused;
+  }
+}
+
+.home-service-rail:focus-within .home-service-track {
+  animation-play-state: paused;
 }
 
 .hero-service-panel {
+  display: flex;
+  flex: 0 0 50%;
+  min-width: 0;
+  min-height: 390px;
+  flex-direction: column;
+  justify-content: center;
   border: 2px solid #0a0a0a;
-  padding: clamp(20px, 2.5vw, 30px);
-  background: #fff;
-  color: #0a0a0a;
-  box-shadow: 5px 5px 0 #0a0a0a;
+  padding: clamp(30px, 6vw, 76px);
+  background: #4b1022;
+  color: #fff;
+}
+
+.hero-service-panel > * {
+  width: min(100%, 1080px);
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .hero-panel-heading {
@@ -249,15 +290,15 @@ button { font: inherit; }
 }
 
 .hero-panel-index {
-  color: #0a0a0a;
+  color: #f3d37a;
   font-weight: 700;
 }
 
 .hero-panel-tag {
-  border: 1px solid rgba(10, 10, 10, 0.35);
+  border: 1px solid rgba(243, 211, 122, 0.75);
   padding: 5px 8px;
-  background: var(--paper);
-  color: #0a0a0a;
+  background: transparent;
+  color: #fff;
 }
 
 .hero-logo-row {
@@ -298,8 +339,9 @@ button { font: inherit; }
 
 .hero-service-panel h2 {
   margin: 0 0 8px;
+  color: #f3d37a;
   font-family: var(--serif);
-  font-size: clamp(21px, 2.3vw, 28px);
+  font-size: clamp(30px, 4vw, 48px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -307,9 +349,9 @@ button { font: inherit; }
 
 .hero-service-panel p {
   margin: 0;
-  color: #37362f;
-  font-size: 14px;
-  line-height: 1.55;
+  color: #fff;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.6;
 }
 
 .hero-meta-brand {
@@ -335,7 +377,7 @@ button { font: inherit; }
 }
 
 .hero-meta-label {
-  color: #0a0a0a;
+  color: #fff;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
@@ -345,6 +387,11 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-logo-chip img { animation: none; }
+  .home-service-track { width: 200%; animation: none; transform: none; }
+  .home-service-rail { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .home-service-set { flex-basis: 100%; scroll-snap-align: start; }
+  .home-service-set[aria-hidden="true"] { display: none; }
+  .hero-service-panel { scroll-snap-align: start; }
 }
 
 .eyebrow,
@@ -370,9 +417,9 @@ button { font: inherit; }
 }
 
 .home-hero.home-hero-services h1 {
-  max-width: 680px;
+  max-width: 940px;
   margin: 22px 0;
-  font-size: clamp(46px, 5.2vw, 68px);
+  font-size: clamp(42px, 5.5vw, 74px);
   letter-spacing: -0.055em;
   line-height: 1.02;
 }
@@ -1184,38 +1231,26 @@ button { font: inherit; }
   .home-hero { padding: 92px 0 76px; }
   .home-hero h1 { font-size: clamp(46px, 12vw, 76px); }
   .home-hero-services {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
     margin-top: 24px;
-    margin-bottom: 56px;
-    padding: clamp(20px, 5vw, 28px);
+    margin-bottom: 36px;
+    padding: clamp(20px, 5vw, 30px);
   }
   .home-hero.home-hero-services h1 { font-size: clamp(34px, 8.8vw, 48px); }
   .home-hero-services .hero-copy { font-size: 16px; line-height: 1.5; }
   .home-hero-services .hero-actions { gap: 9px; margin-top: 18px; }
   .home-hero-services .button { min-height: 48px; padding: 10px 14px; font-size: 12px; }
-  .hero-service-panels { gap: 10px; }
-  .hero-service-panel { padding: 12px; }
-  .hero-panel-tag,
-  .hero-response-note { display: none; }
-  .hero-panel-index { font-size: 9px; }
-  .hero-logo-row { flex-wrap: nowrap; gap: 6px; margin: 11px 0 10px; }
-  .hero-logo-chip { position: relative; width: 32px; min-height: 32px; justify-content: center; padding: 5px; }
-  .hero-logo-chip > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
+  .hero-service-panel { min-height: 340px; padding: 28px 24px; }
+  .hero-service-panel h2 { font-size: clamp(28px, 7vw, 38px); }
+  .hero-service-panel p { font-size: 15px; line-height: 1.5; }
+  .hero-panel-heading { align-items: flex-start; flex-wrap: wrap; }
+  .hero-panel-index,
+  .hero-panel-tag { font-size: 10px; }
+  .hero-logo-row { gap: 7px; margin: 14px 0 16px; }
+  .hero-logo-chip { min-height: 36px; gap: 6px; padding: 5px 7px; font-size: 10px; }
   .hero-logo-chip img { width: 20px; height: 20px; }
-  .hero-service-panel h2 { font-size: 17px; }
-  .hero-service-panel p { font-size: 11px; line-height: 1.4; }
-  .hero-meta-brand { margin: 11px 0 10px; }
-  .hero-facebook-mark { width: 28px; height: 28px; }
-  .hero-facebook-mark svg { width: 20px; height: 20px; }
-  .hero-meta-label { min-width: 0; overflow-wrap: anywhere; font-size: 9px; letter-spacing: 0.02em; }
+  .hero-meta-brand { margin: 14px 0 16px; }
+  .hero-facebook-mark { width: 30px; height: 30px; }
+  .hero-facebook-mark svg { width: 21px; height: 21px; }
   .content-section { padding-bottom: 76px; }
   .featured-research { margin-bottom: 76px; }
   .featured-research-grid { grid-template-columns: 1fr; gap: 18px; }
