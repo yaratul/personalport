@@ -48,6 +48,16 @@
       "url": "https://yaratul.com/wordpress-development"
     }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yaratul.com/" },
+      { "@type": "ListItem", "position": 2, "name": "WordPress Development", "item": "https://yaratul.com/wordpress-development" }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,6 +65,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/breadcrumbs.css">
 
   <!-- TrustBox script -->
   <script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
@@ -100,7 +111,12 @@
   <!-- Main Smooth Shell -->
   <div class="smooth-scroll-wrapper" id="smooth-wrapper">
     <main id="smooth-content">
-      
+      <nav class="site-breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/"><span class="breadcrumb-marker" aria-hidden="true">✓</span><span class="breadcrumb-label">Home</span></a></li>
+          <li><span aria-current="page"><span class="breadcrumb-marker" aria-hidden="true">●</span><span class="breadcrumb-label">WordPress Development</span></span></li>
+        </ol>
+      </nav>
       <section class="section-white" style="padding: 8.5rem 1.5rem 5rem;">
         <div class="container" style="max-width: 1140px; margin: 0 auto;">
           

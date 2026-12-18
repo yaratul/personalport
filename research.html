@@ -30,6 +30,18 @@
   <meta name="twitter:image" content="https://yaratul.com/media/research/ratul-permission-ladder.png">
   <link rel="stylesheet" href="/field-notes.css">
   <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/breadcrumbs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yaratul.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Research & Field Notes", "item": "https://yaratul.com/field-notes" },
+      { "@type": "ListItem", "position": 3, "name": "R.A.T.U.L. Research", "item": "https://yaratul.com/research" }
+    ]
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,6 +96,13 @@
     </nav>
   </header>
   <main id="main" class="page-width research-page">
+    <nav class="site-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/"><span class="breadcrumb-marker" aria-hidden="true">✓</span><span class="breadcrumb-label">Home</span></a></li>
+        <li><a href="/field-notes"><span class="breadcrumb-marker" aria-hidden="true">✓</span><span class="breadcrumb-label">Research &amp; Field Notes</span></a></li>
+        <li><span aria-current="page"><span class="breadcrumb-marker" aria-hidden="true">●</span><span class="breadcrumb-label">R.A.T.U.L. Research</span></span></li>
+      </ol>
+    </nav>
     <article>
       <header class="research-hero">
         <p class="research-eyebrow">Research / Living draft v0.3</p>

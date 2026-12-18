@@ -25,6 +25,7 @@
   <meta name="twitter:description" content="Research drafts on civilian emergency response and a conceptual review of restart resilience in intermittent Sabatier methanation.">
   <meta name="twitter:image" content="https://yaratul.com/media/yar.jpeg">
   <link rel="stylesheet" href="/field-notes.css">
+  <link rel="stylesheet" href="/breadcrumbs.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +47,16 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yaratul.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Research & Field Notes", "item": "https://yaratul.com/field-notes" }
+    ]
+  }
+  </script>
   <script type="module" src="/field-notes.js"></script>
   <script type="module" src="/analytics-consent.js"></script>
 </head>
@@ -59,6 +70,12 @@
     </nav>
   </header>
   <main id="main" class="page-width">
+    <nav class="site-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/"><span class="breadcrumb-marker" aria-hidden="true">✓</span><span class="breadcrumb-label">Home</span></a></li>
+        <li><span aria-current="page"><span class="breadcrumb-marker" aria-hidden="true">●</span><span class="breadcrumb-label">Research &amp; Field Notes</span></span></li>
+      </ol>
+    </nav>
     <header class="page-intro">
       <div class="eyebrow">Research</div>
       <h1>What I'm <span class="highlight">investigating.</span></h1>

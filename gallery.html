@@ -25,6 +25,7 @@
   <meta name="twitter:description" content="Portraits and personal photographs, kept in one quiet archive.">
   <meta name="twitter:image" content="https://yaratul.com/gallery/yaratul.png">
   <link rel="stylesheet" href="/field-notes.css">
+  <link rel="stylesheet" href="/breadcrumbs.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,6 +36,16 @@
     "description": "A small visual archive of portraits and personal photographs.",
     "author": { "@id": "https://yaratul.com/#person" },
     "isPartOf": { "@id": "https://yaratul.com/#website" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yaratul.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Gallery", "item": "https://yaratul.com/gallery" }
+    ]
   }
   </script>
   <script type="module" src="/field-notes.js"></script>
@@ -50,6 +61,12 @@
     </nav>
   </header>
   <main id="main" class="page-width">
+    <nav class="site-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/"><span class="breadcrumb-marker" aria-hidden="true">✓</span><span class="breadcrumb-label">Home</span></a></li>
+        <li><span aria-current="page"><span class="breadcrumb-marker" aria-hidden="true">●</span><span class="breadcrumb-label">Gallery</span></span></li>
+      </ol>
+    </nav>
     <header class="page-intro">
       <div class="eyebrow">Gallery</div>
       <h1>A few <span class="highlight">frames.</span></h1>
