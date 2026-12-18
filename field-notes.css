@@ -119,11 +119,11 @@ button { font: inherit; }
   overflow: hidden;
   margin-top: 40px;
   margin-bottom: 48px;
-  border: 2px solid #0a0a0a;
+  border: 2px solid #f3d37a;
   padding: clamp(34px, 6vw, 76px);
   background: #4b1022;
   color: #fff;
-  box-shadow: 8px 8px 0 #0a0a0a;
+  box-shadow: 8px 8px 0 #f3d37a;
 }
 
 .home-hero-services::before {
@@ -143,7 +143,9 @@ button { font: inherit; }
   position: relative;
   z-index: 1;
   min-width: 0;
-  max-width: 980px;
+  max-width: 1080px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .home-hero-services .eyebrow {
@@ -151,7 +153,7 @@ button { font: inherit; }
 }
 
 .home-hero-services h1 {
-  max-width: 940px;
+  max-width: none;
   margin: 22px 0;
   color: #fff;
   font-size: clamp(42px, 5.5vw, 74px);
@@ -169,11 +171,13 @@ button { font: inherit; }
 
 .home-hero-services .hero-copy {
   max-width: 620px;
+  margin-inline: auto;
   color: #fff;
   font-size: clamp(17px, 1.8vw, 21px);
 }
 
 .home-hero-services .hero-actions {
+  justify-content: center;
   gap: 12px;
   margin-top: 28px;
 }
@@ -208,8 +212,8 @@ button { font: inherit; }
 }
 
 .hero-response-note {
-  max-width: 510px;
-  margin: 16px 0 0;
+  max-width: 620px;
+  margin: 16px auto 0;
   color: #fff;
   font-size: 13px;
 }
@@ -261,7 +265,7 @@ button { font: inherit; }
   min-height: 390px;
   flex-direction: column;
   justify-content: center;
-  border: 2px solid #0a0a0a;
+  border: 2px solid #f3d37a;
   padding: clamp(30px, 6vw, 76px);
   background: #4b1022;
   color: #fff;
@@ -417,7 +421,7 @@ button { font: inherit; }
 }
 
 .home-hero.home-hero-services h1 {
-  max-width: 940px;
+  max-width: none;
   margin: 22px 0;
   font-size: clamp(42px, 5.5vw, 74px);
   letter-spacing: -0.055em;
