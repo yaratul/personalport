@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title description">
+  <title id="title">Part II conceptual overview of the Way of the Time</title>
+  <desc id="description">A proposed fixed timeline with a universe-size curve that expands to a peak and contracts, with labels for hypotheses H1 through H4. This is an illustration of the author's hypothesis, not observational data.</desc>
+  <rect width="960" height="470" rx="20" fill="#f9f9f9"/>
+  <text x="54" y="52" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">PART II · CONCEPTUAL MODEL</text>
+  <text x="54" y="84" fill="#555" font-family="Arial, sans-serif" font-size="15">Proposed universe size along a fixed path — not to scale or based on observations</text>
+  <path d="M92 344H872M92 344V126" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+  <path d="M92 344C226 338 302 295 386 222S528 135 584 142 695 213 758 284 836 337 872 344" fill="none" stroke="#e60026" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="92" cy="344" r="8" fill="#e60026"/>
+  <circle cx="584" cy="142" r="9" fill="#e6bd53" stroke="#0a0a0a" stroke-width="2"/>
+  <circle cx="872" cy="344" r="8" fill="#0a0a0a"/>
+  <text x="92" y="377" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="15" font-weight="700">FIRST FRAME</text>
+  <text x="584" y="119" text-anchor="middle" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="15" font-weight="700">PROPOSED PEAK</text>
+  <text x="872" y="377" text-anchor="end" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="15" font-weight="700">FINAL FRAME</text>
+  <text x="307" y="260" text-anchor="middle" fill="#4b1022" font-family="Arial, sans-serif" font-size="16" font-weight="700">EXPANSION</text>
+  <text x="760" y="260" text-anchor="middle" fill="#4b1022" font-family="Arial, sans-serif" font-size="16" font-weight="700">PROPOSED RETURN</text>
+  <path d="M92 414H872" stroke="#0a0a0a" stroke-width="2"/>
+  <g stroke="#0a0a0a" stroke-width="2">
+    <path d="M92 405V423M248 405V423M404 405V423M560 405V423M716 405V423M872 405V423"/>
+  </g>
+  <text x="480" y="450" text-anchor="middle" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="15">WAY OF THE TIME · FIXED FRAMES IN THE AUTHOR'S HYPOTHESIS</text>
+  <g font-family="Arial, sans-serif" font-size="13" font-weight="700">
+    <rect x="80" y="106" width="130" height="30" rx="15" fill="#fff" stroke="#0a0a0a"/>
+    <text x="145" y="126" text-anchor="middle" fill="#0a0a0a">H1 · MATTER</text>
+    <rect x="220" y="106" width="130" height="30" rx="15" fill="#fff" stroke="#0a0a0a"/>
+    <text x="285" y="126" text-anchor="middle" fill="#0a0a0a">H2 · FIXED TIME</text>
+    <rect x="360" y="106" width="150" height="30" rx="15" fill="#fff" stroke="#0a0a0a"/>
+    <text x="435" y="126" text-anchor="middle" fill="#0a0a0a">H3 · ANTIMATTER</text>
+    <rect x="520" y="106" width="130" height="30" rx="15" fill="#fff" stroke="#0a0a0a"/>
+    <text x="585" y="126" text-anchor="middle" fill="#0a0a0a">H4 · RETURN</text>
+  </g>
+</svg>
