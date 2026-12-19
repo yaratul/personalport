@@ -476,7 +476,7 @@ button { font: inherit; }
 
 .featured-research-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -496,6 +496,10 @@ button { font: inherit; }
 
 .featured-research-omnicore {
   border-top: 6px solid var(--ink);
+}
+
+.featured-research-time {
+  border-top: 6px solid #e6bd53;
 }
 
 .featured-research-meta {
@@ -544,6 +548,10 @@ button { font: inherit; }
   font-size: 13px;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .featured-research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .investment-opportunity {

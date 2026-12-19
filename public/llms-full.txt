@@ -45,6 +45,7 @@ A custom message-oriented real-time transport protocol for PHP applications. The
 - [Research and field notes](https://yaratul.com/field-notes)
 - [R.A.T.U.L.: Civilian Emergency Response Drone Coordination](https://yaratul.com/research): Living draft v0.3 for civilian emergency response in border regions and metropolitan areas, including disaster assessment, environmental hazards, infrastructure inspection, and search-and-rescue support. The prototype is simulation-only; the LLM planner is not integrated and there are no field results. Military, policing, border-enforcement, immigration-monitoring, and person-tracking uses are out of scope.
 - [Omni-Core: Restart Resilience in Sabatier Methanation](https://yaratul.com/omni-core-research): Early-stage concept note v0.5 exploring catalyst activation and reactor restart resilience. Includes an idealized stoichiometric example and a proposed measurement plan; no prototype experiments or verified performance results are claimed. Not peer reviewed.
+- [The Way of the Time: A Finite-Time Framework and the One Second Theory (Part I)](https://yaratul.com/way-of-the-time-part-i): Personal conceptual hypothesis proposing finite time, a fixed path of frames, and a timeless state called Absolute Zero. Not experimentally tested or peer reviewed; not an established physical theory. [Original Markdown](https://yaratul.com/media/research/way-of-the-time-part-i.md).
 - [Conversion API setup](https://yaratul.com/conversion-api-setup)
 - [WordPress development and technical SEO](https://yaratul.com/wordpress-development)
 

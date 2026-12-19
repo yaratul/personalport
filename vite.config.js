@@ -11,6 +11,7 @@ export default defineConfig({
         fieldNotes: resolve(__dirname, 'field-notes.html'),
         research: resolve(__dirname, 'research.html'),
         omniCoreResearch: resolve(__dirname, 'omni-core-research.html'),
+        wayOfTheTimeResearch: resolve(__dirname, 'way-of-the-time-part-i.html'),
         wordpressDevelopment: resolve(__dirname, 'wordpress-development.html'),
         conversionApi: resolve(__dirname, 'conversion-api-setup.html'),
         gallery: resolve(__dirname, 'gallery.html')

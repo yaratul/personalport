@@ -22,6 +22,7 @@
 
 - [R.A.T.U.L.: Civilian Emergency Response Drone Coordination](https://yaratul.com/research): Living draft v0.3 on permission-gated drone coordination for civilian emergency response in border regions and metropolitan areas. Simulation-only; no field results are claimed. Military, policing, border-enforcement, and person-tracking uses are out of scope.
 - [Omni-Core: Restart Resilience in Sabatier Methanation](https://yaratul.com/omni-core-research): Concept note v0.5 with an ideal stoichiometric example derived from NIST Chemistry WebBook data, author-provided illustrations, a proposed measurement framework, and author-reported feedback attributed to MIT Professor William H. Green. The quote itself has no public transcript/source; it is not presented as an official MIT statement or endorsement. Not peer reviewed; no device performance results are claimed.
+- [The Way of the Time: A Finite-Time Framework and the One Second Theory (Part I)](https://yaratul.com/way-of-the-time-part-i): Personal conceptual hypothesis proposing finite time, a fixed path of frames, and a timeless state called Absolute Zero. Not experimentally tested or peer reviewed; not an established physical theory. [Original Markdown](https://yaratul.com/media/research/way-of-the-time-part-i.md).
 
 ## Contact
 
