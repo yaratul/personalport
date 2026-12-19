@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title description">
+  <title id="title">Part III author hypothesis about the soul and time stream</title>
+  <desc id="description">An illustration of the author's current, unverified position: a proposed soul mostly outside the time stream enters at birth, governs a body within the stream, and may leave at death, possibly toward Absolute Zero. It does not show measured energy transfer.</desc>
+  <rect width="1000" height="460" rx="20" fill="#f9f9f9"/>
+  <text x="44" y="48" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">AUTHOR'S CURRENT POSITION · NOT A MEASURED MODEL</text>
+  <rect x="58" y="86" width="884" height="132" rx="18" fill="#fff" stroke="#4b1022" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="500" y="119" text-anchor="middle" fill="#4b1022" font-family="Arial, sans-serif" font-size="17" font-weight="700">PROPOSED UNDEFINED DOMAIN · MOSTLY OUTSIDE THE TIME STREAM</text>
+  <circle cx="500" cy="169" r="30" fill="#f3d37a" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="500" y="175" text-anchor="middle" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="14" font-weight="700">SOUL?</text>
+  <text x="500" y="207" text-anchor="middle" fill="#555" font-family="Arial, sans-serif" font-size="12">H8/H9 proposal · no empirical evidence claimed</text>
+  <rect x="90" y="274" width="820" height="88" rx="14" fill="#4b1022"/>
+  <g stroke="#f3d37a" stroke-width="2">
+    <path d="M226 274v88M362 274v88M498 274v88M634 274v88M770 274v88"/>
+  </g>
+  <text x="500" y="306" text-anchor="middle" fill="#f3d37a" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1">TIME STREAM · FRAMES OF THE AUTHOR'S HYPOTHESIS</text>
+  <text x="500" y="340" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="13">BODY AND ORDINARY MATTER WITHIN THE STREAM</text>
+  <path d="M500 199V264" fill="none" stroke="#e60026" stroke-width="3"/>
+  <path d="m492 254 8 12 8-12" fill="none" stroke="#e60026" stroke-width="3"/>
+  <text x="500" y="247" text-anchor="middle" fill="#4b1022" font-family="Arial, sans-serif" font-size="12" font-weight="700">BIRTH · PROPOSED ENTRY</text>
+  <path d="M730 362v44H858v-44" fill="none" stroke="#e60026" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="792" y="431" text-anchor="middle" fill="#4b1022" font-family="Arial, sans-serif" font-size="12" font-weight="700">DEATH? · POSSIBLE EXIT</text>
+  <text x="102" y="405" fill="#555" font-family="Arial, sans-serif" font-size="12">Author's zero-energy assumption is unverified; mechanism for influencing matter remains an open question.</text>
+</svg>

@@ -13,6 +13,7 @@ export default defineConfig({
         omniCoreResearch: resolve(__dirname, 'omni-core-research.html'),
         wayOfTheTimeResearch: resolve(__dirname, 'way-of-the-time-part-i.html'),
         wayOfTheTimePartTwo: resolve(__dirname, 'way-of-the-time-part-ii.html'),
+        wayOfTheTimePartThree: resolve(__dirname, 'way-of-the-time-part-iii.html'),
         wordpressDevelopment: resolve(__dirname, 'wordpress-development.html'),
         conversionApi: resolve(__dirname, 'conversion-api-setup.html'),
         gallery: resolve(__dirname, 'gallery.html')

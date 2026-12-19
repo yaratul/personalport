@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="title description">
+  <title id="title">Part III proposed levels of decision organisation</title>
+  <desc id="description">Three conceptual panels compare aligned matter in an inanimate object, group coordination in microbes, and the proposed soul-governed body in animals and humans. These are the author's hypotheses, not evidence that atoms make decisions or that a soul exists as matter.</desc>
+  <rect width="1000" height="470" rx="20" fill="#f9f9f9"/>
+  <text x="42" y="46" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">PART III · PROPOSED LEVELS OF ORGANISATION</text>
+  <text x="42" y="74" fill="#555" font-family="Arial, sans-serif" font-size="14">Author's conceptual model · not experimental evidence</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="36" y="104" width="294" height="316" rx="14" fill="#fff" stroke="#0a0a0a" stroke-width="2"/>
+    <rect x="353" y="104" width="294" height="316" rx="14" fill="#fff" stroke="#0a0a0a" stroke-width="2"/>
+    <rect x="670" y="104" width="294" height="316" rx="14" fill="#fff" stroke="#0a0a0a" stroke-width="2"/>
+    <path d="M37 118a14 14 0 0 1 14-14h266a14 14 0 0 1 14 14v8H37z" fill="#f3d37a"/>
+    <path d="M354 118a14 14 0 0 1 14-14h266a14 14 0 0 1 14 14v8H354z" fill="#f3d37a"/>
+    <path d="M671 118a14 14 0 0 1 14-14h266a14 14 0 0 1 14 14v8H671z" fill="#f3d37a"/>
+    <text x="183" y="158" text-anchor="middle" fill="#0a0a0a" font-size="15" font-weight="700">INANIMATE OBJECT</text>
+    <text x="500" y="158" text-anchor="middle" fill="#0a0a0a" font-size="15" font-weight="700">MICROBES</text>
+    <text x="817" y="158" text-anchor="middle" fill="#0a0a0a" font-size="15" font-weight="700">ANIMALS &amp; HUMANS</text>
+    <g fill="#4b1022" stroke="#f3d37a" stroke-width="2">
+      <circle cx="92" cy="205" r="13"/><circle cx="142" cy="205" r="13"/><circle cx="192" cy="205" r="13"/><circle cx="242" cy="205" r="13"/>
+      <circle cx="92" cy="247" r="13"/><circle cx="142" cy="247" r="13"/><circle cx="192" cy="247" r="13"/><circle cx="242" cy="247" r="13"/>
+      <circle cx="92" cy="289" r="13"/><circle cx="142" cy="289" r="13"/><circle cx="192" cy="289" r="13"/><circle cx="242" cy="289" r="13"/>
+    </g>
+    <g stroke="#e60026" stroke-width="3" stroke-linecap="round">
+      <path d="M82 205h20m40 0h20m40 0h20M82 247h20m40 0h20m40 0h20M82 289h20m40 0h20m40 0h20"/>
+    </g>
+    <g fill="#4b1022" stroke="#f3d37a" stroke-width="2">
+      <circle cx="407" cy="216" r="13"/><circle cx="438" cy="196" r="13"/><circle cx="455" cy="231" r="13"/>
+      <circle cx="539" cy="213" r="13"/><circle cx="570" cy="193" r="13"/><circle cx="587" cy="229" r="13"/>
+      <circle cx="475" cy="294" r="13"/><circle cx="506" cy="274" r="13"/><circle cx="523" cy="309" r="13"/>
+    </g>
+    <g fill="none" stroke="#e60026" stroke-width="2" stroke-dasharray="4 5">
+      <path d="M394 176c31-25 73-3 78 34M526 173c31-25 73-3 78 34M462 251c31-25 73-3 78 34"/>
+    </g>
+    <g fill="#4b1022" stroke="#f3d37a" stroke-width="2">
+      <circle cx="817" cy="276" r="55" fill="#f3d37a"/>
+      <circle cx="748" cy="217" r="11"/><circle cx="817" cy="195" r="11"/><circle cx="886" cy="217" r="11"/>
+      <circle cx="748" cy="335" r="11"/><circle cx="817" cy="356" r="11"/><circle cx="886" cy="335" r="11"/>
+    </g>
+    <g fill="none" stroke="#4b1022" stroke-width="2">
+      <path d="M817 276 748 217M817 276 817 195M817 276 886 217M817 276 748 335M817 276 817 356M817 276 886 335"/>
+    </g>
+    <text x="817" y="271" text-anchor="middle" fill="#4b1022" font-size="14" font-weight="700">SOUL?</text>
+    <text x="817" y="290" text-anchor="middle" fill="#4b1022" font-size="11">H8 proposal</text>
+    <rect x="60" y="343" width="246" height="45" rx="8" fill="#f9f9f9" stroke="#ded8c4"/>
+    <rect x="377" y="343" width="246" height="45" rx="8" fill="#f9f9f9" stroke="#ded8c4"/>
+    <rect x="694" y="378" width="246" height="28" rx="8" fill="#f9f9f9" stroke="#ded8c4"/>
+    <text x="183" y="362" text-anchor="middle" fill="#0a0a0a" font-size="12" font-weight="700">ALIGNED DIRECTION</text>
+    <text x="183" y="379" text-anchor="middle" fill="#555" font-size="11">Inanimate · proposed H7 interpretation</text>
+    <text x="500" y="362" text-anchor="middle" fill="#0a0a0a" font-size="12" font-weight="700">GROUP COORDINATION</text>
+    <text x="500" y="379" text-anchor="middle" fill="#555" font-size="11">Microbial signalling · observed phenomenon</text>
+    <text x="817" y="397" text-anchor="middle" fill="#555" font-size="11">Life-force model · H8 hypothesis only</text>
+  </g>
+</svg>
