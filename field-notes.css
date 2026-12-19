@@ -228,6 +228,9 @@ button { font: inherit; }
 }
 
 .hero-service-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   width: 100%;
   min-width: 0;
@@ -241,9 +244,40 @@ button { font: inherit; }
 }
 
 .hero-service-panel > * {
+  position: relative;
+  z-index: 1;
   width: min(100%, 1080px);
   margin-right: auto;
   margin-left: auto;
+}
+
+.hero-panel-number-art {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 50%;
+  right: clamp(24px, 8vw, 120px);
+  width: clamp(220px, 32vw, 420px) !important;
+  max-width: none !important;
+  height: auto;
+  margin: 0 !important;
+  transform: translateY(-50%);
+  overflow: visible;
+  fill: none;
+  stroke: #f3d37a;
+  stroke-width: 1.5;
+  stroke-opacity: 0.28;
+  pointer-events: none;
+}
+
+.hero-panel-number-art text {
+  fill: #f3d37a;
+  fill-opacity: 0.08;
+  stroke-width: 1;
+  stroke-opacity: 0.62;
+  font-family: var(--serif);
+  font-size: 178px;
+  font-weight: 700;
+  letter-spacing: -0.08em;
 }
 
 .hero-panel-heading {
@@ -1212,6 +1246,7 @@ button { font: inherit; }
   .home-hero-services .hero-actions { gap: 9px; margin-top: 18px; }
   .home-hero-services .button { min-height: 48px; padding: 10px 14px; font-size: 12px; }
   .hero-service-panel { min-height: 340px; padding: 28px 24px; }
+  .hero-panel-number-art { right: 18px; width: 220px !important; }
   .hero-service-panel h2 { font-size: clamp(28px, 7vw, 38px); }
   .hero-service-panel p { font-size: 15px; line-height: 1.5; }
   .hero-panel-heading { align-items: flex-start; flex-wrap: wrap; }
